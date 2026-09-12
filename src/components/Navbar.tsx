@@ -36,8 +36,9 @@ export default function Navbar() {
                         Quiz<span className="text-[var(--color-primary)]">App</span>
                     </span>
 
-                    {/* Emoji tricolore Regioni Italiane */}
-                    <span className="text-2xl leading-none -mt-1">🇮🇹</span>
+                    {/* Bandiera Italia (immagine SVG: le emoji-bandiera non vengono
+                        renderizzate come bandiera su Windows, ma come testo "IT") */}
+                    <img src="/images/it-flag.svg" alt="Italia" className="h-5 w-auto -mt-1" />
                 </Link>
 
                 {/* Navigation Links */}

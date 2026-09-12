@@ -402,7 +402,8 @@ export default function QuizPageContent() {
         return (
             <main className="max-w-xl mx-auto mt-10 p-6 pb-28 bg-white shadow-md rounded-lg">
                 <h1 className="text-2xl font-bold text-center mb-4">
-                    🇮🇹 {contestState.category} CONTEST
+                    <img src="/images/it-flag.svg" alt="Italia" className="inline-block h-5 w-auto align-middle mr-1" />
+                    {contestState.category} CONTEST
                 </h1>
 
                 {alreadyVoted && (
@@ -506,12 +507,11 @@ export default function QuizPageContent() {
     return (
         <main className="flex flex-col items-center justify-center min-h-screen text-center px-4 sm:px-6">
             <div className="max-w-md w-full">
-                <h1 className="text-2xl sm:text-4xl font-bold mb-4 text-white break-words">
-                    🎉 Buon Compleanno Pepah! 🎉
+                <h1 className="text-2xl sm:text-4xl font-bold mb-4 text-white break-words flex items-center justify-center gap-3">
+                    <img src="/images/it-flag.svg" alt="Italia" className="inline-block h-7 sm:h-9 w-auto" />
+                    Regioni Italiane
+                    <img src="/images/it-flag.svg" alt="Italia" className="inline-block h-7 sm:h-9 w-auto" />
                 </h1>
-                <p className="text-xl sm:text-3xl font-semibold text-gray-100 mb-6">
-                    🇮🇹 Regioni Italiane 🇮🇹
-                </p>
                 <p className="text-lg sm:text-2xl font-semibold text-[var(--color-secondary)] mb-2">
                     🍝 Un viaggio tra le eccellenze d'Italia, regione per regione! 🍝
                 </p>

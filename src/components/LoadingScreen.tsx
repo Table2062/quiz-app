@@ -23,11 +23,12 @@ export default function LoadingScreen({ message = 'Caricamento in corso...' }: {
                 />
 
                 <motion.h1
-                    className="text-3xl font-bold text-[var(--color-secondary)] mb-2"
+                    className="text-3xl font-bold text-[var(--color-secondary)] mb-2 flex items-center justify-center gap-2"
                     animate={{ scale: [1, 1.05, 1] }}
                     transition={{ repeat: Infinity, duration: 2 }}
                 >
-                    🇮🇹 Regioni Italiane
+                    <img src="/images/it-flag.svg" alt="Italia" className="inline-block h-7 w-auto" />
+                    Regioni Italiane
                 </motion.h1>
 
                 <motion.p
