@@ -1,19 +1,19 @@
 {
-  "name": "quiz-regioni-italiane",
+  "name": "Quiz Regioni Italiane",
   "title": "Quiz Regioni Italiane",
   "questions": [
     {
       "id": "regions-q1",
       "type": "MULTIPLE_CHOICE",
-      "question": "Quale di questi formaggi è originario dell'Emilia-Romagna?",
+      "question": "Quale regione è tradizionalmente associata al Parmigiano Reggiano?",
       "options": [
-        "Gorgonzola",
-        "Parmigiano Reggiano",
-        "Asiago",
-        "Pecorino Romano"
+        "Emilia-Romagna",
+        "Lombardia",
+        "Veneto",
+        "Toscana"
       ],
       "correctAnswers": [
-        "Parmigiano Reggiano"
+        "Emilia-Romagna"
       ],
       "timeLimit": 25,
       "points": 10,
@@ -24,76 +24,82 @@
     },
     {
       "id": "regions-q2",
-      "type": "MULTIPLE_CHOICE",
-      "question": "In quale regione si trova Alberobello, celebre per i suoi trulli?",
+      "type": "AUDIO_MULTIPLE_CHOICE",
+      "question": "Ascolta il breve estratto in dialetto: a quale regione è associato il dialetto ascoltato?",
       "options": [
+        "Campania",
+        "Lazio",
         "Puglia",
-        "Basilicata",
-        "Calabria",
-        "Campania"
+        "Calabria"
       ],
       "correctAnswers": [
-        "Puglia"
+        "Campania"
       ],
-      "timeLimit": 25,
-      "points": 10,
+      "timeLimit": 30,
+      "points": 15,
       "speedBonus": {
         "mode": "linear",
-        "maxBonus": 8
-      }
+        "maxBonus": 12
+      },
+      "audioPath": "/audio/regions-dialect-01.mp3"
     },
     {
       "id": "regions-q3",
-      "type": "MULTIPLE_CHOICE",
-      "question": "Quale di questi dolci è una specialità tradizionale della Sardegna?",
+      "type": "MULTIPLE_SELECT",
+      "question": "Quali di questi sono prodotti o specialità tradizionali della Puglia? (Ci sono più risposte corrette)",
       "options": [
-        "Seadas",
-        "Baci di Dama",
-        "Zelten",
-        "Panforte"
+        "Orecchiette",
+        "Burrata",
+        "Taralli",
+        "Culurgiones d'Ogliastra"
       ],
       "correctAnswers": [
-        "Seadas"
+        "Orecchiette",
+        "Burrata",
+        "Taralli"
       ],
-      "timeLimit": 25,
-      "points": 10,
+      "timeLimit": 40,
+      "points": 13,
       "speedBonus": {
         "mode": "linear",
-        "maxBonus": 8
+        "maxBonus": 10
       }
     },
     {
       "id": "regions-q4",
-      "type": "MULTIPLE_CHOICE",
-      "question": "Il “caffè sospeso” è una tradizione particolarmente legata a quale città?",
+      "type": "ORDERING",
+      "question": "Ordina queste feste ed eventi dal primo all'ultimo nel calendario dell'anno:",
       "options": [
-        "Napoli",
-        "Torino",
-        "Bologna",
-        "Palermo"
+        "Palio di Siena (16 agosto)",
+        "Fiera di Sant'Orso di Aosta (30-31 gennaio)",
+        "Festa dei Ceri di Gubbio (15 maggio)",
+        "Carnevale di Viareggio (periodo di Carnevale)"
       ],
       "correctAnswers": [
-        "Napoli"
+        "Fiera di Sant'Orso di Aosta (30-31 gennaio)",
+        "Carnevale di Viareggio (periodo di Carnevale)",
+        "Festa dei Ceri di Gubbio (15 maggio)",
+        "Palio di Siena (16 agosto)"
       ],
-      "timeLimit": 25,
-      "points": 10,
+      "timeLimit": 45,
+      "points": 15,
       "speedBonus": {
         "mode": "linear",
-        "maxBonus": 8
+        "maxBonus": 12
       }
     },
     {
       "id": "regions-q5",
       "type": "MULTIPLE_CHOICE",
-      "question": "Quale vino piemontese è prodotto con uve Nebbiolo ed è uno dei più celebri vini delle Langhe?",
+      "question": "In quale regione si trovano i Sassi di Matera?",
       "options": [
-        "Barolo",
-        "Amarone",
-        "Montepulciano d'Abruzzo",
-        "Nero d'Avola"
+        "Basilicata",
+        "Puglia",
+        "Calabria",
+        "Campania"
       ],
       "correctAnswers": [
-        "Barolo"
+        "Basilicata"
       ],
       "timeLimit": 25,
       "points": 10,
@@ -104,78 +110,84 @@
     },
     {
       "id": "regions-q6",
-      "type": "MULTIPLE_CHOICE",
-      "question": "In quale città sono conservati i Bronzi di Riace?",
+      "type": "AUDIO_MULTIPLE_CHOICE",
+      "question": "Ascolta l'estratto: quale tradizione musicale regionale stai ascoltando?",
       "options": [
-        "Reggio Calabria",
-        "Crotone",
-        "Taranto",
-        "Agrigento"
+        "Pizzica pugliese",
+        "Canzone napoletana",
+        "Canto a tenore sardo",
+        "Liscio romagnolo"
       ],
       "correctAnswers": [
-        "Reggio Calabria"
+        "Pizzica pugliese"
       ],
-      "timeLimit": 25,
-      "points": 10,
+      "timeLimit": 30,
+      "points": 15,
       "speedBonus": {
         "mode": "linear",
-        "maxBonus": 8
-      }
+        "maxBonus": 12
+      },
+      "audioPath": "/audio/regions-music-01.mp3"
     },
     {
       "id": "regions-q7",
-      "type": "MULTIPLE_CHOICE",
-      "question": "In quale città si corre il celebre Palio due volte l'anno in Piazza del Campo?",
+      "type": "MULTIPLE_SELECT",
+      "question": "Quali di queste specialità sono tipiche della Sardegna? (Ci sono più risposte corrette)",
       "options": [
-        "Siena",
-        "Arezzo",
-        "Lucca",
-        "Pisa"
+        "Seadas",
+        "Culurgiones d'Ogliastra",
+        "Pecorino Sardo",
+        "Frico"
       ],
       "correctAnswers": [
-        "Siena"
+        "Seadas",
+        "Culurgiones d'Ogliastra",
+        "Pecorino Sardo"
       ],
-      "timeLimit": 25,
-      "points": 10,
+      "timeLimit": 40,
+      "points": 13,
       "speedBonus": {
         "mode": "linear",
-        "maxBonus": 8
+        "maxBonus": 10
       }
     },
     {
       "id": "regions-q8",
-      "type": "MULTIPLE_CHOICE",
-      "question": "Quale di questi piatti è particolarmente associato alla cucina altoatesina?",
+      "type": "ORDERING",
+      "question": "Ordina queste specialità gastronomiche da nord a sud, in base alla regione a cui sono associate:",
       "options": [
-        "Canederli",
-        "Orecchiette",
         "Arrosticini",
-        "Pani ca meusa"
+        "Canederli",
+        "Arancini",
+        "Orecchiette"
       ],
       "correctAnswers": [
-        "Canederli"
+        "Canederli",
+        "Arrosticini",
+        "Orecchiette",
+        "Arancini"
       ],
-      "timeLimit": 25,
-      "points": 10,
+      "timeLimit": 45,
+      "points": 15,
       "speedBonus": {
         "mode": "linear",
-        "maxBonus": 8
+        "maxBonus": 12
       }
     },
     {
       "id": "regions-q9",
       "type": "MULTIPLE_CHOICE",
-      "question": "Matera è famosa in tutto il mondo soprattutto per i suoi…",
+      "question": "Le seadas, dolci fritti ripieni di formaggio e serviti tradizionalmente con miele, sono una specialità di quale regione?",
       "options": [
-        "Sassi",
-        "Trulli",
-        "Nuraghi",
-        "Palafitte"
+        "Sardegna",
+        "Sicilia",
+        "Calabria",
+        "Basilicata"
       ],
       "correctAnswers": [
-        "Sassi"
+        "Sardegna"
       ],
-      "timeLimit": 25,
+      "timeLimit": 30,
       "points": 10,
       "speedBonus": {
         "mode": "linear",
@@ -184,76 +196,82 @@
     },
     {
       "id": "regions-q10",
-      "type": "MULTIPLE_CHOICE",
-      "question": "Quale celebre scrittore siciliano scrisse “Il Gattopardo”?",
+      "type": "AUDIO_MULTIPLE_CHOICE",
+      "question": "Ascolta l'estratto in dialetto: quale regione è la risposta corretta?",
       "options": [
-        "Luigi Pirandello",
-        "Giuseppe Tomasi di Lampedusa",
-        "Giovanni Verga",
-        "Leonardo Sciascia"
+        "Sicilia",
+        "Calabria",
+        "Puglia",
+        "Basilicata"
       ],
       "correctAnswers": [
-        "Giuseppe Tomasi di Lampedusa"
+        "Sicilia"
       ],
-      "timeLimit": 25,
-      "points": 10,
+      "timeLimit": 30,
+      "points": 15,
       "speedBonus": {
         "mode": "linear",
-        "maxBonus": 8
-      }
+        "maxBonus": 12
+      },
+      "audioPath": "/audio/regions-dialect-02.mp3"
     },
     {
       "id": "regions-q11",
-      "type": "MULTIPLE_CHOICE",
-      "question": "Quale ingrediente dà il nome al pesto alla genovese?",
+      "type": "MULTIPLE_SELECT",
+      "question": "Quali di queste regioni hanno uno sbocco sul mare? (Ci sono più risposte corrette)",
       "options": [
-        "Basilico",
-        "Prezzemolo",
-        "Rosmarino",
-        "Maggiorana"
+        "Liguria",
+        "Marche",
+        "Umbria",
+        "Veneto"
       ],
       "correctAnswers": [
-        "Basilico"
+        "Liguria",
+        "Marche",
+        "Veneto"
       ],
-      "timeLimit": 25,
-      "points": 10,
+      "timeLimit": 40,
+      "points": 13,
       "speedBonus": {
         "mode": "linear",
-        "maxBonus": 8
+        "maxBonus": 10
       }
     },
     {
       "id": "regions-q12",
-      "type": "MULTIPLE_CHOICE",
-      "question": "Quale città toscana è famosa per il Carnevale con giganteschi carri allegorici di cartapesta?",
+      "type": "ORDERING",
+      "question": "Ordina queste specialità da nord a sud, in base alla regione a cui sono associate:",
       "options": [
-        "Viareggio",
-        "Arezzo",
-        "Siena",
-        "Pistoia"
+        "Cannolo siciliano",
+        "Frico",
+        "Pesto alla genovese",
+        "Porchetta"
       ],
       "correctAnswers": [
-        "Viareggio"
+        "Frico",
+        "Pesto alla genovese",
+        "Porchetta",
+        "Cannolo siciliano"
       ],
-      "timeLimit": 25,
-      "points": 10,
+      "timeLimit": 45,
+      "points": 15,
       "speedBonus": {
         "mode": "linear",
-        "maxBonus": 8
+        "maxBonus": 12
       }
     },
     {
       "id": "regions-q13",
       "type": "MULTIPLE_CHOICE",
-      "question": "Il Pistacchio Verde di Bronte è una specialità di quale regione?",
+      "question": "Il Barolo è un vino tradizionalmente prodotto in quale regione?",
       "options": [
-        "Sicilia",
-        "Calabria",
-        "Puglia",
-        "Campania"
+        "Piemonte",
+        "Veneto",
+        "Toscana",
+        "Lombardia"
       ],
       "correctAnswers": [
-        "Sicilia"
+        "Piemonte"
       ],
       "timeLimit": 25,
       "points": 10,
@@ -264,78 +282,84 @@
     },
     {
       "id": "regions-q14",
-      "type": "MULTIPLE_CHOICE",
-      "question": "Il frico, preparazione a base soprattutto di formaggio e patate, appartiene alla tradizione di quale regione?",
+      "type": "AUDIO_MULTIPLE_CHOICE",
+      "question": "Ascolta l'estratto in dialetto: quale regione è associata al dialetto ascoltato?",
       "options": [
-        "Friuli-Venezia Giulia",
-        "Piemonte",
         "Veneto",
-        "Lombardia"
+        "Piemonte",
+        "Lombardia",
+        "Emilia-Romagna"
       ],
       "correctAnswers": [
-        "Friuli-Venezia Giulia"
+        "Veneto"
       ],
-      "timeLimit": 25,
-      "points": 10,
+      "timeLimit": 30,
+      "points": 15,
       "speedBonus": {
         "mode": "linear",
-        "maxBonus": 8
-      }
+        "maxBonus": 12
+      },
+      "audioPath": "/audio/regions-dialect-03.mp3"
     },
     {
       "id": "regions-q15",
-      "type": "MULTIPLE_CHOICE",
-      "question": "Quale di questi cantanti è nato a Zocca, in Emilia-Romagna?",
+      "type": "MULTIPLE_SELECT",
+      "question": "Quali di queste specialità sono associate all'Emilia-Romagna? (Ci sono più risposte corrette)",
       "options": [
-        "Vasco Rossi",
-        "Jovanotti",
-        "Eros Ramazzotti",
-        "Pino Daniele"
+        "Tortellini",
+        "Piadina romagnola",
+        "Tagliatelle al ragù",
+        "Orecchiette"
       ],
       "correctAnswers": [
-        "Vasco Rossi"
+        "Tortellini",
+        "Piadina romagnola",
+        "Tagliatelle al ragù"
       ],
-      "timeLimit": 30,
-      "points": 12,
+      "timeLimit": 40,
+      "points": 13,
       "speedBonus": {
         "mode": "linear",
-        "maxBonus": 8
+        "maxBonus": 10
       }
     },
     {
       "id": "regions-q16",
-      "type": "MULTIPLE_CHOICE",
-      "question": "In quale regione si trova la Cascata delle Marmore?",
+      "type": "ORDERING",
+      "question": "Ordina queste specialità e vini da nord a sud, in base alla regione principale a cui sono associati:",
       "options": [
-        "Umbria",
-        "Marche",
-        "Lazio",
-        "Abruzzo"
+        "Primitivo di Manduria",
+        "Barolo",
+        "Chianti",
+        "Franciacorta"
       ],
       "correctAnswers": [
-        "Umbria"
+        "Barolo",
+        "Franciacorta",
+        "Chianti",
+        "Primitivo di Manduria"
       ],
-      "timeLimit": 25,
-      "points": 10,
+      "timeLimit": 45,
+      "points": 15,
       "speedBonus": {
         "mode": "linear",
-        "maxBonus": 8
+        "maxBonus": 12
       }
     },
     {
       "id": "regions-q17",
       "type": "MULTIPLE_CHOICE",
-      "question": "Quale specialità siciliana è tradizionalmente composta da una cialda fritta ripiena di ricotta?",
+      "question": "I pizzoccheri della Valtellina sono una specialità tradizionale di quale regione?",
       "options": [
-        "Cannolo",
-        "Zeppola",
-        "Bombolone",
-        "Maritozzo"
+        "Lombardia",
+        "Piemonte",
+        "Trentino-Alto Adige",
+        "Veneto"
       ],
       "correctAnswers": [
-        "Cannolo"
+        "Lombardia"
       ],
-      "timeLimit": 25,
+      "timeLimit": 30,
       "points": 10,
       "speedBonus": {
         "mode": "linear",
@@ -344,68 +368,74 @@
     },
     {
       "id": "regions-q18",
-      "type": "MULTIPLE_CHOICE",
-      "question": "I cjarsons sono una specialità tradizionale soprattutto di quale area?",
+      "type": "AUDIO_MULTIPLE_CHOICE",
+      "question": "Ascolta la frase in dialetto: quale traduzione italiana è corretta?",
       "options": [
-        "Carnia, in Friuli-Venezia Giulia",
-        "Langhe, in Piemonte",
-        "Salento, in Puglia",
-        "Lunigiana, in Toscana"
+        "Andiamo a mangiare",
+        "Che freddo fa oggi!",
+        "Dove vai stasera?",
+        "Ho perso le chiavi"
       ],
       "correctAnswers": [
-        "Carnia, in Friuli-Venezia Giulia"
+        "Andiamo a mangiare"
       ],
-      "timeLimit": 30,
-      "points": 12,
+      "timeLimit": 35,
+      "points": 15,
       "speedBonus": {
         "mode": "linear",
-        "maxBonus": 8
-      }
+        "maxBonus": 12
+      },
+      "audioPath": "/audio/regions-dialect-04.mp3"
     },
     {
       "id": "regions-q19",
-      "type": "MULTIPLE_CHOICE",
-      "question": "Quale importante fiera dell'artigianato valdostano si svolge tradizionalmente ad Aosta?",
+      "type": "MULTIPLE_SELECT",
+      "question": "Quali di questi prodotti sono tradizionalmente associati all'Emilia-Romagna? (Ci sono più risposte corrette)",
       "options": [
-        "Fiera di Sant'Orso",
-        "Fiera del Perdono",
-        "Fiera dei Ceri",
-        "Fiera del Tartufo"
+        "Parmigiano Reggiano",
+        "Aceto Balsamico di Modena",
+        "Prosciutto di Parma",
+        "Pesto alla genovese"
       ],
       "correctAnswers": [
-        "Fiera di Sant'Orso"
+        "Parmigiano Reggiano",
+        "Aceto Balsamico di Modena",
+        "Prosciutto di Parma"
       ],
-      "timeLimit": 25,
-      "points": 10,
+      "timeLimit": 40,
+      "points": 14,
       "speedBonus": {
         "mode": "linear",
-        "maxBonus": 8
+        "maxBonus": 10
       }
     },
     {
       "id": "regions-q20",
-      "type": "MULTIPLE_CHOICE",
-      "question": "Quale città lombarda dà il nome al famoso formaggio erborinato DOP?",
+      "type": "ORDERING",
+      "question": "Ordina queste città da nord a sud:",
       "options": [
-        "Gorgonzola",
-        "Cremona",
-        "Mantova",
-        "Pavia"
+        "Palermo",
+        "Torino",
+        "Bari",
+        "Bologna"
       ],
       "correctAnswers": [
-        "Gorgonzola"
+        "Torino",
+        "Bologna",
+        "Bari",
+        "Palermo"
       ],
-      "timeLimit": 25,
-      "points": 10,
+      "timeLimit": 45,
+      "points": 15,
       "speedBonus": {
         "mode": "linear",
-        "maxBonus": 8
+        "maxBonus": 12
       }
     },
     {
       "id": "regions-q21",
       "type": "MULTIPLE_CHOICE",
-      "question": "Gli arrosticini sono una specialità tradizionalmente associata a quale regione?",
+      "question": "Gli arrosticini sono una specialità gastronomica particolarmente associata a quale regione?",
       "options": [
         "Abruzzo",
         "Molise",
@@ -424,79 +454,85 @@
     },
     {
       "id": "regions-q22",
-      "type": "MULTIPLE_CHOICE",
-      "question": "La Festa dei Ceri si svolge ogni anno in quale città?",
+      "type": "AUDIO_MULTIPLE_CHOICE",
+      "question": "Ascolta l'estratto: quale tradizione musicale regionale riconosci?",
       "options": [
-        "Gubbio",
-        "Assisi",
-        "Perugia",
-        "Spoleto"
+        "Canto a tenore sardo",
+        "Pizzica pugliese",
+        "Liscio romagnolo",
+        "Canzone napoletana"
       ],
       "correctAnswers": [
-        "Gubbio"
+        "Canto a tenore sardo"
       ],
-      "timeLimit": 25,
-      "points": 10,
+      "timeLimit": 30,
+      "points": 15,
       "speedBonus": {
         "mode": "linear",
-        "maxBonus": 8
-      }
+        "maxBonus": 12
+      },
+      "audioPath": "/audio/regions-music-02.mp3"
     },
     {
       "id": "regions-q23",
-      "type": "MULTIPLE_CHOICE",
-      "question": "Civita di Bagnoregio, la “città che muore”, si trova in quale regione?",
+      "type": "MULTIPLE_SELECT",
+      "question": "Quali di queste regioni italiane confinano con la Francia? (Ci sono più risposte corrette)",
       "options": [
-        "Lazio",
-        "Umbria",
-        "Toscana",
-        "Marche"
+        "Valle d'Aosta",
+        "Piemonte",
+        "Liguria",
+        "Lombardia"
       ],
       "correctAnswers": [
-        "Lazio"
+        "Valle d'Aosta",
+        "Piemonte",
+        "Liguria"
       ],
-      "timeLimit": 25,
-      "points": 10,
+      "timeLimit": 40,
+      "points": 13,
       "speedBonus": {
         "mode": "linear",
-        "maxBonus": 8
+        "maxBonus": 10
       }
     },
     {
       "id": "regions-q24",
-      "type": "MULTIPLE_CHOICE",
-      "question": "I Culurgionis d'Ogliastra sono una specialità di quale regione?",
+      "type": "ORDERING",
+      "question": "Ordina questi eventi tradizionali in base alla loro data, dal primo all'ultimo:",
       "options": [
-        "Sardegna",
-        "Sicilia",
-        "Calabria",
-        "Basilicata"
+        "Palio di Siena (2 luglio)",
+        "Fiera di Sant'Orso di Aosta (30-31 gennaio)",
+        "Festa dei Ceri di Gubbio (15 maggio)",
+        "Palio di Siena (16 agosto)"
       ],
       "correctAnswers": [
-        "Sardegna"
+        "Fiera di Sant'Orso di Aosta (30-31 gennaio)",
+        "Festa dei Ceri di Gubbio (15 maggio)",
+        "Palio di Siena (2 luglio)",
+        "Palio di Siena (16 agosto)"
       ],
-      "timeLimit": 25,
-      "points": 10,
+      "timeLimit": 45,
+      "points": 15,
       "speedBonus": {
         "mode": "linear",
-        "maxBonus": 8
+        "maxBonus": 12
       }
     },
     {
       "id": "regions-q25",
       "type": "MULTIPLE_CHOICE",
-      "question": "In napoletano, cosa significa “tirabusciò”?",
+      "question": "Quale TRA QUESTE città è famosa per il Carnevale con grandi carri allegorici?",
       "options": [
-        "Cavatappi",
-        "Mattarello",
-        "Mestolo",
-        "Apriscatole"
+        "Viareggio",
+        "Siena",
+        "Ravenna",
+        "Bergamo"
       ],
       "correctAnswers": [
-        "Cavatappi"
+        "Viareggio"
       ],
       "timeLimit": 30,
-      "points": 12,
+      "points": 11,
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 8
@@ -504,43 +540,43 @@
     },
     {
       "id": "regions-q26",
-      "type": "MULTIPLE_SELECT",
-      "question": "Quali di questi prodotti sono fortemente associati alla cucina lombarda?",
+      "type": "AUDIO_MULTIPLE_CHOICE",
+      "question": "Ascolta l'estratto in dialetto: quale regione è associata al dialetto ascoltato?",
       "options": [
-        "Gorgonzola",
-        "Pizzoccheri della Valtellina",
-        "Casoncelli alla bergamasca",
-        "Orecchiette"
+        "Puglia",
+        "Basilicata",
+        "Molise",
+        "Campania"
       ],
       "correctAnswers": [
-        "Gorgonzola",
-        "Pizzoccheri della Valtellina",
-        "Casoncelli alla bergamasca"
+        "Puglia"
       ],
-      "timeLimit": 40,
+      "timeLimit": 30,
       "points": 15,
       "speedBonus": {
         "mode": "linear",
-        "maxBonus": 10
-      }
+        "maxBonus": 12
+      },
+      "audioPath": "/audio/regions-dialect-05.mp3"
     },
     {
       "id": "regions-q27",
       "type": "MULTIPLE_SELECT",
-      "question": "Quali di queste regioni sono completamente prive di coste marine?",
+      "question": "Quali di questi sono eventi o feste tradizionali legati a città italiane? (Ci sono più risposte corrette)",
       "options": [
-        "Piemonte",
-        "Lombardia",
-        "Umbria",
-        "Emilia-Romagna"
+        "Palio di Siena",
+        "Festa dei Ceri di Gubbio",
+        "Carnevale di Viareggio",
+        "Fiera di Sant'Orso di Aosta"
       ],
       "correctAnswers": [
-        "Piemonte",
-        "Lombardia",
-        "Umbria"
+        "Palio di Siena",
+        "Festa dei Ceri di Gubbio",
+        "Carnevale di Viareggio",
+        "Fiera di Sant'Orso di Aosta"
       ],
       "timeLimit": 40,
-      "points": 15,
+      "points": 14,
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 10
@@ -548,93 +584,85 @@
     },
     {
       "id": "regions-q28",
-      "type": "MULTIPLE_SELECT",
-      "question": "Quali di questi prodotti sono tipici della Sardegna?",
+      "type": "ORDERING",
+      "question": "Ordina queste regioni dalla più grande alla più piccola per superficie:",
       "options": [
-        "Seadas",
-        "Culurgionis d'Ogliastra",
-        "Pecorino Sardo",
-        "Frico"
+        "Toscana",
+        "Sicilia",
+        "Sardegna",
+        "Piemonte"
       ],
       "correctAnswers": [
-        "Seadas",
-        "Culurgionis d'Ogliastra",
-        "Pecorino Sardo"
+        "Sicilia",
+        "Piemonte",
+        "Sardegna",
+        "Toscana"
       ],
-      "timeLimit": 40,
+      "timeLimit": 45,
       "points": 15,
       "speedBonus": {
         "mode": "linear",
-        "maxBonus": 10
+        "maxBonus": 12
       }
     },
     {
       "id": "regions-q29",
-      "type": "MULTIPLE_SELECT",
-      "question": "Quali di queste manifestazioni sono legate alla Toscana?",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Il Pistacchio Verde di Bronte è una specialità legata a quale regione?",
       "options": [
-        "Palio di Siena",
-        "Carnevale di Viareggio",
-        "Calcio Storico Fiorentino",
-        "Festa dei Ceri"
+        "Sicilia",
+        "Calabria",
+        "Basilicata",
+        "Puglia"
       ],
       "correctAnswers": [
-        "Palio di Siena",
-        "Carnevale di Viareggio",
-        "Calcio Storico Fiorentino"
+        "Sicilia"
       ],
-      "timeLimit": 40,
-      "points": 15,
+      "timeLimit": 30,
+      "points": 10,
       "speedBonus": {
         "mode": "linear",
-        "maxBonus": 10
+        "maxBonus": 8
       }
     },
     {
       "id": "regions-q30",
-      "type": "MULTIPLE_SELECT",
-      "question": "Quali di queste specialità sono associate alla Puglia?",
+      "type": "AUDIO_MULTIPLE_CHOICE",
+      "question": "Ascolta l'estratto: quale tradizione musicale regionale è rappresentata?",
       "options": [
-        "Orecchiette",
-        "Burrata",
-        "Taralli",
-        "Pizzoccheri"
+        "Canzone napoletana",
+        "Canto a tenore sardo",
+        "Pizzica pugliese",
+        "Canti alpini valdostani"
       ],
       "correctAnswers": [
-        "Orecchiette",
-        "Burrata",
-        "Taralli"
+        "Canzone napoletana"
       ],
-      "timeLimit": 40,
+      "timeLimit": 30,
       "points": 15,
       "speedBonus": {
         "mode": "linear",
-        "maxBonus": 10
-      }
+        "maxBonus": 12
+      },
+      "audioPath": "/audio/regions-music-03.mp3"
     },
     {
       "id": "regions-q31",
       "type": "MULTIPLE_SELECT",
-      "question": "Quali regioni italiane hanno territori appartenenti all'arco alpino?",
+      "question": "Quali di queste specialità appartengono alla tradizione gastronomica del Nord Italia? (Ci sono più risposte corrette)",
       "options": [
-        "Valle d'Aosta",
-        "Piemonte",
-        "Lombardia",
-        "Trentino-Alto Adige/Südtirol",
-        "Veneto",
-        "Friuli-Venezia Giulia",
-        "Sicilia"
+        "Canederli",
+        "Frico",
+        "Polenta taragna",
+        "Arancini"
       ],
       "correctAnswers": [
-        "Valle d'Aosta",
-        "Piemonte",
-        "Lombardia",
-        "Trentino-Alto Adige/Südtirol",
-        "Veneto",
-        "Friuli-Venezia Giulia"
+        "Canederli",
+        "Frico",
+        "Polenta taragna"
       ],
-      "timeLimit": 45,
-      "points": 15,
+      "timeLimit": 40,
+      "points": 13,
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 10
@@ -642,106 +670,99 @@
     },
     {
       "id": "regions-q32",
-      "type": "MULTIPLE_SELECT",
-      "question": "Quali di queste regioni sono attraversate dal Po?",
+      "type": "ORDERING",
+      "question": "Ordina queste città da ovest a est:",
       "options": [
-        "Piemonte",
-        "Lombardia",
-        "Emilia-Romagna",
-        "Veneto",
-        "Toscana"
+        "Venezia",
+        "Torino",
+        "Trieste",
+        "Milano"
       ],
       "correctAnswers": [
-        "Piemonte",
-        "Lombardia",
-        "Emilia-Romagna",
-        "Veneto"
+        "Torino",
+        "Milano",
+        "Venezia",
+        "Trieste"
+      ],
+      "timeLimit": 45,
+      "points": 15,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 12
+      }
+    },
+    {
+      "id": "regions-q33",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Il frico, piatto a base soprattutto di formaggio e patate, è una specialità di quale regione?",
+      "options": [
+        "Friuli-Venezia Giulia",
+        "Trentino-Alto Adige",
+        "Veneto",
+        "Lombardia"
+      ],
+      "correctAnswers": [
+        "Friuli-Venezia Giulia"
+      ],
+      "timeLimit": 30,
+      "points": 10,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 8
+      }
+    },
+    {
+      "id": "regions-q34",
+      "type": "AUDIO_MULTIPLE_CHOICE",
+      "question": "Ascolta l'estratto in dialetto: quale regione è associata al dialetto ascoltato?",
+      "options": [
+        "Sardegna",
+        "Sicilia",
+        "Calabria",
+        "Puglia"
+      ],
+      "correctAnswers": [
+        "Sardegna"
+      ],
+      "timeLimit": 30,
+      "points": 15,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 12
+      },
+      "audioPath": "/audio/regions-dialect-06.mp3"
+    },
+    {
+      "id": "regions-q35",
+      "type": "MULTIPLE_SELECT",
+      "question": "Quali di queste specialità sono tipiche o fortemente associate alla Toscana? (Ci sono più risposte corrette)",
+      "options": [
+        "Ribollita",
+        "Pappa al pomodoro",
+        "Cantucci",
+        "Cannolo siciliano"
+      ],
+      "correctAnswers": [
+        "Ribollita",
+        "Pappa al pomodoro",
+        "Cantucci"
       ],
       "timeLimit": 40,
-      "points": 15,
+      "points": 13,
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 10
       }
     },
     {
-      "id": "regions-q33",
-      "type": "ORDERING",
-      "question": "Ordina queste regioni da nord a sud, considerando la loro posizione geografica prevalente.",
-      "options": [
-        "Sicilia",
-        "Lombardia",
-        "Toscana",
-        "Puglia"
-      ],
-      "correctAnswers": [
-        "Lombardia",
-        "Toscana",
-        "Puglia",
-        "Sicilia"
-      ],
-      "timeLimit": 45,
-      "points": 15,
-      "speedBonus": {
-        "mode": "linear",
-        "maxBonus": 12
-      }
-    },
-    {
-      "id": "regions-q34",
-      "type": "ORDERING",
-      "question": "Ordina questi personaggi dal più antico al più recente.",
-      "options": [
-        "Leonardo da Vinci",
-        "Dante Alighieri",
-        "Giuseppe Garibaldi",
-        "Guglielmo Marconi"
-      ],
-      "correctAnswers": [
-        "Dante Alighieri",
-        "Leonardo da Vinci",
-        "Giuseppe Garibaldi",
-        "Guglielmo Marconi"
-      ],
-      "timeLimit": 45,
-      "points": 15,
-      "speedBonus": {
-        "mode": "linear",
-        "maxBonus": 12
-      }
-    },
-    {
-      "id": "regions-q35",
-      "type": "ORDERING",
-      "question": "Ordina questi eventi dal più antico al più recente.",
-      "options": [
-        "Fondazione tradizionale di Roma",
-        "Eruzione del Vesuvio e distruzione di Pompei",
-        "Proclamazione del Regno d'Italia",
-        "Nascita della Repubblica Italiana"
-      ],
-      "correctAnswers": [
-        "Fondazione tradizionale di Roma",
-        "Eruzione del Vesuvio e distruzione di Pompei",
-        "Proclamazione del Regno d'Italia",
-        "Nascita della Repubblica Italiana"
-      ],
-      "timeLimit": 45,
-      "points": 15,
-      "speedBonus": {
-        "mode": "linear",
-        "maxBonus": 12
-      }
-    },
-    {
       "id": "regions-q36",
       "type": "ORDERING",
-      "question": "Ordina queste regioni dalla più grande alla più piccola per superficie.",
+      "question": "Ordina queste regioni dalla più grande alla più piccola per superficie:",
       "options": [
-        "Sicilia",
-        "Piemonte",
         "Sardegna",
-        "Toscana"
+        "Toscana",
+        "Sicilia",
+        "Piemonte"
       ],
       "correctAnswers": [
         "Sicilia",
@@ -758,189 +779,84 @@
     },
     {
       "id": "regions-q37",
-      "type": "ORDERING",
-      "question": "Ordina questi eventi storici dal più antico al più recente.",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Il caffè sospeso è una tradizione nata e particolarmente legata a quale città?",
       "options": [
-        "Editto di Milano",
-        "Nascita di Dante Alighieri",
-        "Scoperta dell'America",
-        "Unità d'Italia"
+        "Napoli",
+        "Palermo",
+        "Bari",
+        "Genova"
       ],
       "correctAnswers": [
-        "Editto di Milano",
-        "Nascita di Dante Alighieri",
-        "Scoperta dell'America",
-        "Unità d'Italia"
+        "Napoli"
       ],
-      "timeLimit": 45,
-      "points": 15,
+      "timeLimit": 30,
+      "points": 11,
       "speedBonus": {
         "mode": "linear",
-        "maxBonus": 12
+        "maxBonus": 8
       }
     },
     {
       "id": "regions-q38",
       "type": "AUDIO_MULTIPLE_CHOICE",
-      "question": "Ascolta la parlata e indica a quale regione è maggiormente associata.",
-      "audioPath": "/audio/regions-dialect-01.mp3",
+      "question": "Ascolta l'estratto musicale: quale regione è maggiormente associata alla tradizione ascoltata?",
       "options": [
-        "Campania",
-        "Lazio",
-        "Puglia",
-        "Calabria"
+        "Emilia-Romagna",
+        "Toscana",
+        "Marche",
+        "Umbria"
       ],
       "correctAnswers": [
-        "Campania"
+        "Emilia-Romagna"
       ],
       "timeLimit": 30,
       "points": 15,
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 12
-      }
+      },
+      "audioPath": "/audio/regions-music-04.mp3"
     },
     {
       "id": "regions-q39",
-      "type": "AUDIO_MULTIPLE_CHOICE",
-      "question": "Ascolta la parlata e indica a quale regione è maggiormente associata.",
-      "audioPath": "/audio/regions-dialect-02.mp3",
+      "type": "MULTIPLE_SELECT",
+      "question": "Quali di questi elementi sono fortemente associati alla Sardegna? (Ci sono più risposte corrette)",
       "options": [
-        "Sicilia",
-        "Calabria",
-        "Puglia",
-        "Basilicata"
+        "Nuraghi",
+        "Pane carasau",
+        "Canto a tenore",
+        "Trulli"
       ],
       "correctAnswers": [
-        "Sicilia"
+        "Nuraghi",
+        "Pane carasau",
+        "Canto a tenore"
       ],
-      "timeLimit": 30,
-      "points": 15,
+      "timeLimit": 40,
+      "points": 14,
       "speedBonus": {
         "mode": "linear",
-        "maxBonus": 12
+        "maxBonus": 10
       }
     },
     {
       "id": "regions-q40",
-      "type": "AUDIO_MULTIPLE_CHOICE",
-      "question": "Ascolta la parlata e indica a quale regione è maggiormente associata.",
-      "audioPath": "/audio/regions-dialect-03.mp3",
+      "type": "ORDERING",
+      "question": "Ordina queste specialità da nord a sud, in base alla regione a cui sono associate:",
       "options": [
-        "Piemonte",
-        "Lombardia",
-        "Veneto",
-        "Emilia-Romagna"
+        "Orecchiette",
+        "Canederli",
+        "Pesto alla genovese",
+        "Arrosticini"
       ],
       "correctAnswers": [
-        "Veneto"
+        "Canederli",
+        "Pesto alla genovese",
+        "Arrosticini",
+        "Orecchiette"
       ],
-      "timeLimit": 30,
-      "points": 15,
-      "speedBonus": {
-        "mode": "linear",
-        "maxBonus": 12
-      }
-    },
-    {
-      "id": "regions-q41",
-      "type": "AUDIO_MULTIPLE_CHOICE",
-      "question": "Ascolta la parlata e indica a quale regione è maggiormente associata.",
-      "audioPath": "/audio/regions-dialect-04.mp3",
-      "options": [
-        "Toscana",
-        "Umbria",
-        "Marche",
-        "Lazio"
-      ],
-      "correctAnswers": [
-        "Toscana"
-      ],
-      "timeLimit": 30,
-      "points": 15,
-      "speedBonus": {
-        "mode": "linear",
-        "maxBonus": 12
-      }
-    },
-    {
-      "id": "regions-q42",
-      "type": "AUDIO_MULTIPLE_CHOICE",
-      "question": "Ascolta la parlata e indica a quale regione è maggiormente associata.",
-      "audioPath": "/audio/regions-dialect-05.mp3",
-      "options": [
-        "Puglia",
-        "Basilicata",
-        "Molise",
-        "Campania"
-      ],
-      "correctAnswers": [
-        "Puglia"
-      ],
-      "timeLimit": 30,
-      "points": 15,
-      "speedBonus": {
-        "mode": "linear",
-        "maxBonus": 12
-      }
-    },
-    {
-      "id": "regions-q43",
-      "type": "AUDIO_MULTIPLE_CHOICE",
-      "question": "Ascolta la parlata e indica a quale regione è maggiormente associata.",
-      "audioPath": "/audio/regions-dialect-06.mp3",
-      "options": [
-        "Sardegna",
-        "Sicilia",
-        "Corsica",
-        "Calabria"
-      ],
-      "correctAnswers": [
-        "Sardegna"
-      ],
-      "timeLimit": 30,
-      "points": 15,
-      "speedBonus": {
-        "mode": "linear",
-        "maxBonus": 12
-      }
-    },
-    {
-      "id": "regions-q44",
-      "type": "AUDIO_MULTIPLE_CHOICE",
-      "question": "Ascolta il brano e indica quale regione è maggiormente associata a questa tradizione musicale.",
-      "audioPath": "/audio/regions-music-01.mp3",
-      "options": [
-        "Campania",
-        "Sicilia",
-        "Sardegna",
-        "Puglia"
-      ],
-      "correctAnswers": [
-        "Puglia"
-      ],
-      "timeLimit": 30,
-      "points": 15,
-      "speedBonus": {
-        "mode": "linear",
-        "maxBonus": 12
-      }
-    },
-    {
-      "id": "regions-q45",
-      "type": "AUDIO_MULTIPLE_CHOICE",
-      "question": "Ascolta questa breve clip e indica quale regione riconosci dalla parlata.",
-      "audioPath": "/audio/regions-jolly-01.mp3",
-      "options": [
-        "Liguria",
-        "Piemonte",
-        "Lombardia",
-        "Emilia-Romagna"
-      ],
-      "correctAnswers": [
-        "Liguria"
-      ],
-      "timeLimit": 30,
+      "timeLimit": 45,
       "points": 15,
       "speedBonus": {
         "mode": "linear",
