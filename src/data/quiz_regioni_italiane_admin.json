@@ -8,7 +8,7 @@
       "question": "Quale regione è tradizionalmente associata al Parmigiano Reggiano?",
       "options": [
         "Emilia-Romagna",
-        "Lombardia",
+        "Veneto",
         "Veneto",
         "Toscana"
       ],
@@ -20,12 +20,13 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 8
-      }
+      },
+      "answerDescription": "Il Parmigiano Reggiano è prodotto nelle province previste dal disciplinare tra Emilia-Romagna e una parte della Lombardia; per questo la domanda usa una regione errata diversa dalla Lombardia."
     },
     {
       "id": "regions-q2",
       "type": "AUDIO_MULTIPLE_CHOICE",
-      "question": "Ascolta il breve estratto in dialetto: a quale regione è associato il dialetto ascoltato?",
+      "question": "Ascolta il breve estratto in dialetto casertano: a quale regione è associato il dialetto ascoltato?",
       "options": [
         "Campania",
         "Lazio",
@@ -35,13 +36,14 @@
       "correctAnswers": [
         "Campania"
       ],
-      "timeLimit": 30,
+      "timeLimit": 20,
       "points": 15,
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 12
       },
-      "audioPath": "/audio/regions-dialect-01.mp3"
+      "audioPath": "/audio/regions-dialect-01.mp3",
+      "answerDescription": "La parlata ascoltata è casertana, quindi appartiene alla Campania. Il casertano è una varietà dell’area campana e presenta caratteristiche linguistiche locali ben riconoscibili."
     },
     {
       "id": "regions-q3",
@@ -63,30 +65,32 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 10
-      }
+      },
+      "answerDescription": "Orecchiette, burrata e taralli sono specialità fortemente associate alla Puglia; i culurgiones d’Ogliastra sono invece una specialità sarda."
     },
     {
       "id": "regions-q4",
       "type": "ORDERING",
-      "question": "Ordina queste feste ed eventi dal primo all'ultimo nel calendario dell'anno:",
+      "question": "Ordina queste tradizioni musicali regionali da nord a sud, in base alla regione a cui sono associate:",
       "options": [
-        "Palio di Siena (16 agosto)",
-        "Fiera di Sant'Orso di Aosta (30-31 gennaio)",
-        "Festa dei Ceri di Gubbio (15 maggio)",
-        "Carnevale di Viareggio (periodo di Carnevale)"
+        "Canto a tenore sardo",
+        "Pizzica pugliese",
+        "Liscio romagnolo",
+        "Tarantella calabrese"
       ],
       "correctAnswers": [
-        "Fiera di Sant'Orso di Aosta (30-31 gennaio)",
-        "Carnevale di Viareggio (periodo di Carnevale)",
-        "Festa dei Ceri di Gubbio (15 maggio)",
-        "Palio di Siena (16 agosto)"
+        "Liscio romagnolo",
+        "Pizzica pugliese",
+        "Tarantella calabrese",
+        "Canto a tenore sardo"
       ],
       "timeLimit": 45,
       "points": 15,
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 12
-      }
+      },
+      "answerDescription": "Procedendo da nord verso sud: il liscio è fortemente associato alla Romagna, la pizzica alla Puglia, la tarantella calabrese alla Calabria e il canto a tenore alla Sardegna."
     },
     {
       "id": "regions-q5",
@@ -106,7 +110,8 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 8
-      }
+      },
+      "answerDescription": "I Sassi di Matera sono il celebre complesso rupestre di Matera, in Basilicata, riconosciuto dall’UNESCO come patrimonio mondiale."
     },
     {
       "id": "regions-q6",
@@ -114,20 +119,21 @@
       "question": "Ascolta l'estratto: quale tradizione musicale regionale stai ascoltando?",
       "options": [
         "Pizzica pugliese",
-        "Canzone napoletana",
+        "Tarantella siciliana",
         "Canto a tenore sardo",
         "Liscio romagnolo"
       ],
       "correctAnswers": [
         "Pizzica pugliese"
       ],
-      "timeLimit": 30,
+      "timeLimit": 40,
       "points": 15,
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 12
       },
-      "audioPath": "/audio/regions-music-01.mp3"
+      "audioPath": "/audio/regions-music-01.mp3",
+      "answerDescription": "L’estratto è riconducibile alla pizzica, tradizione musicale e coreutica particolarmente legata alla Puglia e al Salento."
     },
     {
       "id": "regions-q7",
@@ -149,7 +155,8 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 10
-      }
+      },
+      "answerDescription": "Seadas, culurgiones d’Ogliastra e Pecorino Sardo sono prodotti o specialità fortemente legati alla Sardegna; il frico è invece friulano."
     },
     {
       "id": "regions-q8",
@@ -172,7 +179,8 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 12
-      }
+      },
+      "answerDescription": "Da nord a sud: i canederli sono associati al Trentino-Alto Adige, gli arrosticini all’Abruzzo, le orecchiette alla Puglia e gli arancini alla Sicilia."
     },
     {
       "id": "regions-q9",
@@ -192,7 +200,8 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 8
-      }
+      },
+      "answerDescription": "Le seadas, dette anche sebadas, sono una specialità sarda a base di pasta, formaggio e miele."
     },
     {
       "id": "regions-q10",
@@ -207,13 +216,14 @@
       "correctAnswers": [
         "Sicilia"
       ],
-      "timeLimit": 30,
+      "timeLimit": 40,
       "points": 15,
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 12
       },
-      "audioPath": "/audio/regions-dialect-02.mp3"
+      "audioPath": "/audio/regions-dialect-02.mp3",
+      "answerDescription": "L’estratto presenta una parlata siciliana. La Sicilia possiede numerose varietà locali, con differenze anche notevoli tra le diverse aree dell’isola."
     },
     {
       "id": "regions-q11",
@@ -235,7 +245,8 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 10
-      }
+      },
+      "answerDescription": "Liguria, Marche e Veneto hanno uno sbocco sul mare; l’Umbria è invece una regione senza costa."
     },
     {
       "id": "regions-q12",
@@ -258,7 +269,8 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 12
-      }
+      },
+      "answerDescription": "Da nord a sud: frico del Friuli-Venezia Giulia, pesto alla genovese della Liguria, porchetta della tradizione laziale/centrale e cannolo siciliano della Sicilia."
     },
     {
       "id": "regions-q13",
@@ -278,12 +290,13 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 8
-      }
+      },
+      "answerDescription": "Il Barolo è un vino DOCG delle Langhe, in Piemonte, prodotto principalmente con uve Nebbiolo."
     },
     {
       "id": "regions-q14",
       "type": "AUDIO_MULTIPLE_CHOICE",
-      "question": "Ascolta l'estratto in dialetto: quale regione è associata al dialetto ascoltato?",
+      "question": "Indovina da quale regione provengono le due persone che stanno litigando in questo audio:",
       "options": [
         "Veneto",
         "Piemonte",
@@ -293,13 +306,14 @@
       "correctAnswers": [
         "Veneto"
       ],
-      "timeLimit": 30,
+      "timeLimit": 35,
       "points": 15,
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 12
       },
-      "audioPath": "/audio/regions-dialect-03.mp3"
+      "audioPath": "/audio/regions-dialect-03.mp3",
+      "answerDescription": "Le due persone parlano con caratteristiche riconducibili al Veneto: oltre alle parole locali, nell’estratto sono importanti soprattutto cadenza, pronuncia e alcuni modi di dire."
     },
     {
       "id": "regions-q15",
@@ -321,7 +335,8 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 10
-      }
+      },
+      "answerDescription": "Tortellini, piadina romagnola e tagliatelle al ragù sono fortemente associati alla tradizione gastronomica dell’Emilia-Romagna; le orecchiette sono pugliesi."
     },
     {
       "id": "regions-q16",
@@ -344,7 +359,8 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 12
-      }
+      },
+      "answerDescription": "Da nord a sud: Barolo in Piemonte, Franciacorta in Lombardia, Chianti in Toscana e Primitivo di Manduria in Puglia."
     },
     {
       "id": "regions-q17",
@@ -364,28 +380,29 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 8
-      }
+      },
+      "answerDescription": "I pizzoccheri della Valtellina sono una specialità lombarda, in particolare della Valtellina."
     },
     {
       "id": "regions-q18",
-      "type": "AUDIO_MULTIPLE_CHOICE",
-      "question": "Ascolta la frase in dialetto: quale traduzione italiana è corretta?",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Nel dialetto napoletano, cosa indica la parola «tirabusciò»?",
       "options": [
-        "Andiamo a mangiare",
-        "Che freddo fa oggi!",
-        "Dove vai stasera?",
-        "Ho perso le chiavi"
+        "Cavatappi",
+        "Cucchiaio di legno",
+        "Coltello da cucina",
+        "Apriscatole"
       ],
       "correctAnswers": [
-        "Andiamo a mangiare"
+        "Cavatappi"
       ],
-      "timeLimit": 35,
-      "points": 15,
+      "timeLimit": 30,
+      "points": 12,
       "speedBonus": {
         "mode": "linear",
-        "maxBonus": 12
+        "maxBonus": 8
       },
-      "audioPath": "/audio/regions-dialect-04.mp3"
+      "answerDescription": "«Tirabusciò» è una voce usata nel napoletano per indicare il cavatappi; deriva dal francese tire-bouchon. La parola è documentata anche nei dizionari italiani come regionalismo."
     },
     {
       "id": "regions-q19",
@@ -407,7 +424,8 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 10
-      }
+      },
+      "answerDescription": "Parmigiano Reggiano, Aceto Balsamico di Modena e Prosciutto di Parma sono tre prodotti simbolo dell’Emilia-Romagna."
     },
     {
       "id": "regions-q20",
@@ -430,7 +448,8 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 12
-      }
+      },
+      "answerDescription": "L’ordine geografico da nord a sud è Torino, Bologna, Bari e Palermo."
     },
     {
       "id": "regions-q21",
@@ -450,7 +469,8 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 8
-      }
+      },
+      "answerDescription": "Gli arrosticini sono spiedini di carne, tradizionalmente di pecora, particolarmente associati all’Abruzzo."
     },
     {
       "id": "regions-q22",
@@ -465,13 +485,14 @@
       "correctAnswers": [
         "Canto a tenore sardo"
       ],
-      "timeLimit": 30,
+      "timeLimit": 40,
       "points": 15,
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 12
       },
-      "audioPath": "/audio/regions-music-02.mp3"
+      "audioPath": "/audio/regions-music-02.mp3",
+      "answerDescription": "Il canto a tenore è una forma di canto polifonico tradizionale della Sardegna, riconosciuta dall’UNESCO come patrimonio culturale immateriale."
     },
     {
       "id": "regions-q23",
@@ -493,30 +514,8 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 10
-      }
-    },
-    {
-      "id": "regions-q24",
-      "type": "ORDERING",
-      "question": "Ordina questi eventi tradizionali in base alla loro data, dal primo all'ultimo:",
-      "options": [
-        "Palio di Siena (2 luglio)",
-        "Fiera di Sant'Orso di Aosta (30-31 gennaio)",
-        "Festa dei Ceri di Gubbio (15 maggio)",
-        "Palio di Siena (16 agosto)"
-      ],
-      "correctAnswers": [
-        "Fiera di Sant'Orso di Aosta (30-31 gennaio)",
-        "Festa dei Ceri di Gubbio (15 maggio)",
-        "Palio di Siena (2 luglio)",
-        "Palio di Siena (16 agosto)"
-      ],
-      "timeLimit": 45,
-      "points": 15,
-      "speedBonus": {
-        "mode": "linear",
-        "maxBonus": 12
-      }
+      },
+      "answerDescription": "Valle d’Aosta, Piemonte e Liguria hanno un confine con la Francia; la Lombardia non confina direttamente con la Francia."
     },
     {
       "id": "regions-q25",
@@ -536,28 +535,8 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 8
-      }
-    },
-    {
-      "id": "regions-q26",
-      "type": "AUDIO_MULTIPLE_CHOICE",
-      "question": "Ascolta l'estratto in dialetto: quale regione è associata al dialetto ascoltato?",
-      "options": [
-        "Puglia",
-        "Basilicata",
-        "Molise",
-        "Campania"
-      ],
-      "correctAnswers": [
-        "Puglia"
-      ],
-      "timeLimit": 30,
-      "points": 15,
-      "speedBonus": {
-        "mode": "linear",
-        "maxBonus": 12
       },
-      "audioPath": "/audio/regions-dialect-05.mp3"
+      "answerDescription": "Viareggio è celebre per il suo Carnevale, caratterizzato dai grandi carri allegorici realizzati in cartapesta."
     },
     {
       "id": "regions-q27",
@@ -580,7 +559,8 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 10
-      }
+      },
+      "answerDescription": "Palio di Siena, Festa dei Ceri, Carnevale di Viareggio e Fiera di Sant’Orso sono tutti eventi tradizionali legati a specifiche città italiane."
     },
     {
       "id": "regions-q28",
@@ -603,7 +583,8 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 12
-      }
+      },
+      "answerDescription": "Per superficie, tra queste quattro regioni l’ordine è Sicilia, Piemonte, Sardegna, Toscana."
     },
     {
       "id": "regions-q29",
@@ -623,7 +604,8 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 8
-      }
+      },
+      "answerDescription": "Il Pistacchio Verde di Bronte è una specialità siciliana legata al territorio di Bronte, alle pendici dell’Etna."
     },
     {
       "id": "regions-q30",
@@ -638,13 +620,14 @@
       "correctAnswers": [
         "Canzone napoletana"
       ],
-      "timeLimit": 30,
+      "timeLimit": 40,
       "points": 15,
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 12
       },
-      "audioPath": "/audio/regions-music-03.mp3"
+      "audioPath": "/audio/regions-music-03.mp3",
+      "answerDescription": "La canzone napoletana è una tradizione musicale fortemente associata alla Campania e in particolare a Napoli."
     },
     {
       "id": "regions-q31",
@@ -666,7 +649,8 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 10
-      }
+      },
+      "answerDescription": "Canederli, frico e polenta taragna appartengono a tradizioni gastronomiche dell’Italia settentrionale; gli arancini sono invece associati alla Sicilia."
     },
     {
       "id": "regions-q32",
@@ -689,7 +673,8 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 12
-      }
+      },
+      "answerDescription": "Da ovest a est: Torino, Milano, Venezia e Trieste."
     },
     {
       "id": "regions-q33",
@@ -709,28 +694,8 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 8
-      }
-    },
-    {
-      "id": "regions-q34",
-      "type": "AUDIO_MULTIPLE_CHOICE",
-      "question": "Ascolta l'estratto in dialetto: quale regione è associata al dialetto ascoltato?",
-      "options": [
-        "Sardegna",
-        "Sicilia",
-        "Calabria",
-        "Puglia"
-      ],
-      "correctAnswers": [
-        "Sardegna"
-      ],
-      "timeLimit": 30,
-      "points": 15,
-      "speedBonus": {
-        "mode": "linear",
-        "maxBonus": 12
       },
-      "audioPath": "/audio/regions-dialect-06.mp3"
+      "answerDescription": "Il frico è una specialità tradizionale del Friuli-Venezia Giulia, soprattutto dell’area friulana."
     },
     {
       "id": "regions-q35",
@@ -752,7 +717,8 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 10
-      }
+      },
+      "answerDescription": "Ribollita, pappa al pomodoro e cantucci sono tre preparazioni fortemente associate alla cucina toscana."
     },
     {
       "id": "regions-q36",
@@ -775,7 +741,8 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 12
-      }
+      },
+      "answerDescription": "Per superficie, l’ordine corretto è Sicilia, Piemonte, Sardegna, Toscana."
     },
     {
       "id": "regions-q37",
@@ -795,28 +762,8 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 8
-      }
-    },
-    {
-      "id": "regions-q38",
-      "type": "AUDIO_MULTIPLE_CHOICE",
-      "question": "Ascolta l'estratto musicale: quale regione è maggiormente associata alla tradizione ascoltata?",
-      "options": [
-        "Emilia-Romagna",
-        "Toscana",
-        "Marche",
-        "Umbria"
-      ],
-      "correctAnswers": [
-        "Emilia-Romagna"
-      ],
-      "timeLimit": 30,
-      "points": 15,
-      "speedBonus": {
-        "mode": "linear",
-        "maxBonus": 12
       },
-      "audioPath": "/audio/regions-music-04.mp3"
+      "answerDescription": "Il caffè sospeso è una tradizione nata e particolarmente associata a Napoli: si paga un caffè in più lasciandolo a disposizione di chi ne avrà bisogno."
     },
     {
       "id": "regions-q39",
@@ -838,7 +785,8 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 10
-      }
+      },
+      "answerDescription": "Nuraghi, pane carasau e canto a tenore sono elementi fortemente associati alla cultura e alla tradizione sarda."
     },
     {
       "id": "regions-q40",
@@ -861,7 +809,8 @@
       "speedBonus": {
         "mode": "linear",
         "maxBonus": 12
-      }
+      },
+      "answerDescription": "Da nord a sud: canederli del Trentino-Alto Adige, pesto alla genovese della Liguria, arrosticini dell’Abruzzo e orecchiette della Puglia."
     }
   ]
 }
