@@ -58,7 +58,7 @@ export default function AdminDashboard() {
     const [lastLeaderboard, setLastLeaderboard] = useState<any[]>([]);
     const [loadingLeaderboard, setLoadingLeaderboard] = useState(false);
 
-    const [availableQuizzes] = useState(['mille_e_una_notte_quiz', 'sultano_quiz']);
+    const [availableQuizzes] = useState(['quiz_regioni_italiane']);
     const [selectedQuiz, setSelectedQuiz] = useState(availableQuizzes[0]);
 
     // Contest UI state
@@ -97,39 +97,66 @@ export default function AdminDashboard() {
             }
         };
 
-        loadStates();
-
-        const channel = supabase
-            .channel('quiz_and_contest_updates')
-            .on('postgres_changes', { event: '*', schema: 'public', table: 'quiz_state' }, (payload) =>
-                setQuizState((payload.new as QuizState)?.is_active ? (payload.new as QuizState) : null),
-            )
-            .on(
-                'postgres_changes',
-                { event: '*', schema: 'public', table: 'contest_state' },
-                (payload) =>
+        const setupChannel = () => {
+            const channel = supabase
+                .channel('quiz_and_contest_updates')
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'quiz_state' }, (payload) =>
+                    setQuizState((payload.new as QuizState)?.is_active ? (payload.new as QuizState) : null),
+                )
+                .on(
+                    'postgres_changes',
+                    { event: '*', schema: 'public', table: 'contest_state' },
+                    (payload) =>
+                        setContestState(
+                            (payload.new as ContestState)?.is_active ? (payload.new as ContestState) : null,
+                        ),
+                )
+                // Canale "broadcast" a bassissima latenza (in aggiunta a postgres_changes, che rimane
+                // come fallback affidabile basato su DB): evita il ritardo dovuto alla replica WAL di
+                // Postgres quando si avvia/avanza un quiz o un contest con molti dispositivi collegati.
+                .on('broadcast', { event: 'quiz_state' }, (payload) =>
+                    setQuizState((payload.payload as QuizState)?.is_active ? (payload.payload as QuizState) : null),
+                )
+                .on('broadcast', { event: 'contest_state' }, (payload) =>
                     setContestState(
-                        (payload.new as ContestState)?.is_active ? (payload.new as ContestState) : null,
+                        (payload.payload as ContestState)?.is_active ? (payload.payload as ContestState) : null,
                     ),
-            )
-            // Canale "broadcast" a bassissima latenza (in aggiunta a postgres_changes, che rimane
-            // come fallback affidabile basato su DB): evita il ritardo dovuto alla replica WAL di
-            // Postgres quando si avvia/avanza un quiz o un contest con molti dispositivi collegati.
-            .on('broadcast', { event: 'quiz_state' }, (payload) =>
-                setQuizState((payload.payload as QuizState)?.is_active ? (payload.payload as QuizState) : null),
-            )
-            .on('broadcast', { event: 'contest_state' }, (payload) =>
-                setContestState(
-                    (payload.payload as ContestState)?.is_active ? (payload.payload as ContestState) : null,
-                ),
-            )
-            .subscribe();
+                )
+                .subscribe();
 
-        channelRef.current = channel;
+            channelRef.current = channel;
+        };
+
+        loadStates();
+        setupChannel();
+
+        // 🔹 Fallback di polling: senza di esso, se il socket realtime muore silenziosamente
+        // (comune su mobile quando il browser va in background), l'admin resterebbe bloccato
+        // a oltranza sull'ultimo stato ricevuto senza alcuna possibilità di auto-ripresa.
+        const interval = setInterval(loadStates, 15000);
+
+        // 🔹 Al ritorno in primo piano (es. l'admin ha aperto un'altra app per una notifica),
+        // risincronizziamo subito lo stato e ricreiamo il canale realtime: il sistema operativo
+        // può aver chiuso il socket mentre la pagina era in background, senza una riconnessione
+        // tempestiva lato client.
+        const resync = () => {
+            if (document.visibilityState !== 'visible') return;
+            loadStates();
+            if (channelRef.current) supabase.removeChannel(channelRef.current);
+            setupChannel();
+        };
+
+        document.addEventListener('visibilitychange', resync);
+        window.addEventListener('focus', resync);
+        window.addEventListener('pageshow', resync);
 
         return () => {
             mounted = false;
-            supabase.removeChannel(channel);
+            if (channelRef.current) supabase.removeChannel(channelRef.current);
+            clearInterval(interval);
+            document.removeEventListener('visibilitychange', resync);
+            window.removeEventListener('focus', resync);
+            window.removeEventListener('pageshow', resync);
         };
     }, []);
 

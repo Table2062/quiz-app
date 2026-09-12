@@ -7,8 +7,19 @@ export default function Navbar() {
     const { user, session, loading, role } = useAuth();
 
     const handleLogout = async () => {
-        await supabase.auth.signOut();
-        window.location.replace('/login');
+        try {
+            // Scope 'local' pulisce la sessione salvata sul dispositivo senza dover
+            // attendere la revoca lato server: su mobile con connessione instabile,
+            // lo scope di default 'global' può far restare la promise in sospeso (o
+            // fallire) impedendo il redirect e facendo sembrare il logout "bloccato".
+            await supabase.auth.signOut({ scope: 'local' });
+        } catch (err) {
+            console.error('Errore durante il logout:', err);
+        } finally {
+            // Il redirect avviene comunque, anche in caso di errore/timeout della
+            // chiamata di rete, così l'utente non resta mai bloccato in sessione.
+            window.location.replace('/login');
+        }
     };
 
     if (loading) return null;
@@ -16,7 +27,7 @@ export default function Navbar() {
     return (
         <header className="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-[var(--color-secondary)] shadow-sm">
             <nav className="max-w-7xl mx-auto flex justify-between items-center px-6 py-3">
-                {/* Logo a tema "Le Mille e una Notte" */}
+                {/* Logo a tema "Regioni Italiane" */}
                 <Link
                     href="/"
                     className="flex items-center gap-2 text-xl font-semibold text-gray-900 tracking-tight hover:text-[var(--color-primary)] transition-colors"
@@ -25,8 +36,8 @@ export default function Navbar() {
                         Quiz<span className="text-[var(--color-primary)]">App</span>
                     </span>
 
-                    {/* Emoji genio delle Mille e una Notte */}
-                    <span className="text-2xl leading-none -mt-1">🧞</span>
+                    {/* Emoji tricolore Regioni Italiane */}
+                    <span className="text-2xl leading-none -mt-1">🇮🇹</span>
                 </Link>
 
                 {/* Navigation Links */}

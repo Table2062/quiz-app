@@ -43,6 +43,8 @@ export default function QuizPageContent() {
     const [selectedVotes, setSelectedVotes] = useState<string[]>([]);
     const [submitted, setSubmitted] = useState<boolean>(false);
     const [alreadyVoted, setAlreadyVoted] = useState<boolean>(false);
+    const [contestMaxVotes, setContestMaxVotes] = useState<number>(5);
+    const [contestPointsPerVote, setContestPointsPerVote] = useState<number[]>([12, 10, 8, 7, 6]);
 
     useEffect(() => {
         const fetchName = async () => {
@@ -62,6 +64,8 @@ export default function QuizPageContent() {
     // 🔹 Load quiz + contest state (realtime + polling)
     // ==============================================================
     useEffect(() => {
+        let channel: ReturnType<typeof supabase.channel> | null = null;
+
         const fetchStates = async () => {
             const [{ data: quiz }, { data: contest }] = await Promise.all([
                 supabase.from('quiz_state').select('*').eq('is_active', true).maybeSingle(),
@@ -73,44 +77,66 @@ export default function QuizPageContent() {
             setLoading(false);
         };
 
-        fetchStates();
-
-        const channel = supabase
-            .channel('quiz_and_contest_updates')
-            .on(
-                'postgres_changes',
-                { event: '*', schema: 'public', table: 'quiz_state' },
-                (payload) => {
-                    const q = payload.new as any;
+        const setupChannel = () => {
+            channel = supabase
+                .channel('quiz_and_contest_updates')
+                .on(
+                    'postgres_changes',
+                    { event: '*', schema: 'public', table: 'quiz_state' },
+                    (payload) => {
+                        const q = payload.new as any;
+                        setQuizState(q?.is_active ? q : null);
+                    },
+                )
+                .on(
+                    'postgres_changes',
+                    { event: '*', schema: 'public', table: 'contest_state' },
+                    (payload) => {
+                        const c = payload.new as ContestState;
+                        setContestState(c?.is_active ? c : null);
+                    },
+                )
+                // Canale "broadcast" a bassissima latenza (in aggiunta a postgres_changes, che rimane
+                // come fallback affidabile basato su DB): evita il ritardo dovuto alla replica WAL di
+                // Postgres quando l'admin avvia/avanza un quiz o un contest con molti dispositivi collegati.
+                .on('broadcast', { event: 'quiz_state' }, (payload) => {
+                    const q = payload.payload as any;
                     setQuizState(q?.is_active ? q : null);
-                },
-            )
-            .on(
-                'postgres_changes',
-                { event: '*', schema: 'public', table: 'contest_state' },
-                (payload) => {
-                    const c = payload.new as ContestState;
+                })
+                .on('broadcast', { event: 'contest_state' }, (payload) => {
+                    const c = payload.payload as ContestState;
                     setContestState(c?.is_active ? c : null);
-                },
-            )
-            // Canale "broadcast" a bassissima latenza (in aggiunta a postgres_changes, che rimane
-            // come fallback affidabile basato su DB): evita il ritardo dovuto alla replica WAL di
-            // Postgres quando l'admin avvia/avanza un quiz o un contest con molti dispositivi collegati.
-            .on('broadcast', { event: 'quiz_state' }, (payload) => {
-                const q = payload.payload as any;
-                setQuizState(q?.is_active ? q : null);
-            })
-            .on('broadcast', { event: 'contest_state' }, (payload) => {
-                const c = payload.payload as ContestState;
-                setContestState(c?.is_active ? c : null);
-            })
-            .subscribe();
+                })
+                .subscribe();
+        };
+
+        fetchStates();
+        setupChannel();
 
         const interval = setInterval(fetchStates, 15000);
 
+        // 🔹 Su mobile il browser può chiudere il socket realtime quando l'app va in
+        // background (es. l'utente apre un'altra app per leggere una notifica). Al
+        // ritorno in primo piano risincronizziamo subito lo stato e ricreiamo il canale,
+        // così l'interfaccia non resta "impuntata" in attesa di un evento che potrebbe
+        // non arrivare mai su un socket morto.
+        const resync = () => {
+            if (document.visibilityState !== 'visible') return;
+            fetchStates();
+            if (channel) supabase.removeChannel(channel);
+            setupChannel();
+        };
+
+        document.addEventListener('visibilitychange', resync);
+        window.addEventListener('focus', resync);
+        window.addEventListener('pageshow', resync);
+
         return () => {
-            supabase.removeChannel(channel);
+            if (channel) supabase.removeChannel(channel);
             clearInterval(interval);
+            document.removeEventListener('visibilitychange', resync);
+            window.removeEventListener('focus', resync);
+            window.removeEventListener('pageshow', resync);
         };
     }, []);
 
@@ -133,6 +159,8 @@ export default function QuizPageContent() {
         setSelectedVotes([]);
         setSubmitted(false);
         setAlreadyVoted(false);
+        setContestMaxVotes(5);
+        setContestPointsPerVote([12, 10, 8, 7, 6]);
     }, [contestState?.id]);
 
     // ==============================================================
@@ -258,8 +286,12 @@ export default function QuizPageContent() {
 
             const raw = json[contestState.category];
             const options = Array.isArray(raw) ? raw : raw?.options ?? [];
+            const maxVotes = Array.isArray(raw) ? 5 : raw?.maxVotes ?? 5;
+            const pointsPerVote = Array.isArray(raw) ? [12, 10, 8, 7, 6] : raw?.pointsPerVote ?? [12, 10, 8, 7, 6];
 
             setContestCandidates(options);
+            setContestMaxVotes(maxVotes);
+            setContestPointsPerVote(pointsPerVote);
         };
 
         loadContestOptions();
@@ -319,15 +351,14 @@ export default function QuizPageContent() {
     // 🔹 Submit voto contest
     // ==============================================================
     const handleContestVote = async () => {
-        if (!contestState || !user || submitted || selectedVotes.length < 5) return;
+        if (!contestState || !user || submitted || selectedVotes.length < contestMaxVotes) return;
 
-        const rows = [
-            { user_id: user.id, category: contestState.category, candidate: selectedVotes[0], points: 12 },
-            { user_id: user.id, category: contestState.category, candidate: selectedVotes[1], points: 10 },
-            { user_id: user.id, category: contestState.category, candidate: selectedVotes[2], points: 8 },
-            { user_id: user.id, category: contestState.category, candidate: selectedVotes[3], points: 7 },
-            { user_id: user.id, category: contestState.category, candidate: selectedVotes[4], points: 6 },
-        ];
+        const rows = selectedVotes.map((candidate, idx) => ({
+            user_id: user.id,
+            category: contestState.category,
+            candidate,
+            points: contestPointsPerVote[idx] ?? 0,
+        }));
 
         const { error } = await supabase.from('contest_votes').insert(rows);
         if (!error) setSubmitted(true);
@@ -341,9 +372,9 @@ export default function QuizPageContent() {
         if (idx === -1) return null;
 
         const medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : ''));
-        const points = idx === 0 ? 12 : (idx === 1 ? 10 : (idx === 2 ? 8 : (idx === 3 ? 7 : 6)));
+        const points = contestPointsPerVote[idx] ?? 0;
 
-        return `${medal} ${idx + 1}º (${points} pt)`;
+        return `${medal} ${idx + 1}º (${points} pt)`.trim();
     };
 
     // ==============================================================
@@ -362,7 +393,7 @@ export default function QuizPageContent() {
             setSelectedVotes((prev) =>
                 prev.includes(candidate)
                     ? prev.filter((c) => c !== candidate)
-                    : prev.length < 5
+                    : prev.length < contestMaxVotes
                         ? [...prev, candidate]
                         : prev,
             );
@@ -371,7 +402,7 @@ export default function QuizPageContent() {
         return (
             <main className="max-w-xl mx-auto mt-10 p-6 pb-28 bg-white shadow-md rounded-lg">
                 <h1 className="text-2xl font-bold text-center mb-4">
-                    🧞 {contestState.category} CONTEST
+                    🇮🇹 {contestState.category} CONTEST
                 </h1>
 
                 {alreadyVoted && (
@@ -382,7 +413,7 @@ export default function QuizPageContent() {
 
                 {!submitted && !alreadyVoted && (
                     <p className="text-center text-sm text-gray-600 mb-3">
-                        Selezionati: {selectedVotes.length}/5
+                        Selezionati: {selectedVotes.length}/{contestMaxVotes}
                     </p>
                 )}
 
@@ -435,12 +466,12 @@ export default function QuizPageContent() {
                     <div className="max-w-xl mx-auto px-6 py-3 text-center">
                         <button
                             onClick={handleContestVote}
-                            disabled={submitted || selectedVotes.length < 5}
+                            disabled={submitted || selectedVotes.length < contestMaxVotes}
                             className="w-full sm:w-auto bg-[var(--color-primary)] text-white px-6 py-3 rounded-md font-semibold disabled:bg-gray-400"
                         >
                             {submitted
                                 ? 'Voto registrato'
-                                : `Invia voto (${selectedVotes.length}/5)`}
+                                : `Invia voto (${selectedVotes.length}/${contestMaxVotes})`}
                         </button>
                     </div>
                 </div>
@@ -470,7 +501,7 @@ export default function QuizPageContent() {
     }
 
     // =======================
-    // Benvenuto Le Mille e una Notte
+    // Benvenuto Regioni Italiane
     // =======================
     return (
         <main className="flex flex-col items-center justify-center min-h-screen text-center px-4 sm:px-6">
@@ -479,10 +510,10 @@ export default function QuizPageContent() {
                     🎉 Buon Compleanno Pepah! 🎉
                 </h1>
                 <p className="text-xl sm:text-3xl font-semibold text-gray-100 mb-6">
-                    ✨ Le Mille e una Notte ✨
+                    🇮🇹 Regioni Italiane 🇮🇹
                 </p>
                 <p className="text-lg sm:text-2xl font-semibold text-[var(--color-secondary)] mb-2">
-                    🧞 Che la magia della notte abbia inizio! 🧞
+                    🍝 Un viaggio tra le eccellenze d'Italia, regione per regione! 🍝
                 </p>
                 <p className="text-base sm:text-lg text-gray-300">
                     Nessun quiz o contest attivo al momento.

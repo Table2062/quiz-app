@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-    title: 'Le Mille e una Notte - Quiz Party',
-    description: 'Web app quiz interattiva a tema "Le Mille e una Notte" con Supabase e Next.js',
+    title: 'Regioni Italiane - Quiz Party',
+    description: 'Web app quiz interattiva a tema "Regioni Italiane" con Supabase e Next.js',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

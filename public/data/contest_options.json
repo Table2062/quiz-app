@@ -1,3 +1,23 @@
 {
-  "COSPLAY": ["Alessio", "Andrea", "Chiara", "Claudio", "Davide D.E.", "Davide F.", "Elena", "Eugenia", "Federico", "Flavio", "Francesco", "Giuseppe", "Ignazio", "Irene", "Josy", "Letizia", "Luigi", "Marianna", "Martina", "Maurizio", "Noemi", "Serena", "Sonia"]
+  "COSPLAY": {
+    "title": "Regioni Italiane - Cosplay Contest \uD83C\uDDEE\uD83C\uDDF9",
+    "description": "Vota i migliori cosplay della serata! Ogni utente può scegliere 5 partecipanti (12, 10, 8, 7, 6 punti).",
+    "maxVotes": 5,
+    "pointsPerVote": [12, 10, 8, 7, 6],
+    "options": ["Pepah", "Chiara", "Davide F.", "Eugenia", "Maurizio", "Salvo", "Luigi", "Alessandro", "Mate", "Simone", "Ginger", "Enrico", "Serena"]
+  },
+  "CIBO_SALATO": {
+    "title": "Regioni Italiane - Contest Cibo Salato \uD83E\uDDC0",
+    "description": "Vota i migliori piatti salati della serata! Ogni utente può scegliere 3 partecipanti (12, 10, 8 punti).",
+    "maxVotes": 3,
+    "pointsPerVote": [12, 10, 8],
+    "options": ["Pepah", "Chiara", "Davide F.", "Eugenia", "Maurizio", "Salvo", "Luigi", "Alessandro", "Mate", "Simone", "Ginger", "Enrico", "Serena"]
+  },
+  "CIBO_DOLCE": {
+    "title": "Regioni Italiane - Contest Cibo Dolce \uD83C\uDF70",
+    "description": "Vota il miglior dolce della serata! Ogni utente può scegliere 1 solo partecipante (12 punti).",
+    "maxVotes": 1,
+    "pointsPerVote": [12],
+    "options": ["Pepah", "Chiara", "Davide F.", "Eugenia", "Maurizio", "Salvo", "Luigi", "Alessandro", "Mate", "Simone", "Ginger", "Enrico", "Serena"]
+  }
 }

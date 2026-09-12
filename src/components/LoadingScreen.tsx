@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 export default function LoadingScreen({ message = 'Caricamento in corso...' }: { message?: string }) {
     return (
         <motion.div
-            className="flex flex-col items-center justify-center h-screen bg-gradient-to-b from-[#1e1541] via-[#14102b] to-[#2b1b4a]"
+            className="flex flex-col items-center justify-center h-screen bg-gradient-to-b from-[#0b2e1c] via-[#10131a] to-[#3a0f14]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -27,7 +27,7 @@ export default function LoadingScreen({ message = 'Caricamento in corso...' }: {
                     animate={{ scale: [1, 1.05, 1] }}
                     transition={{ repeat: Infinity, duration: 2 }}
                 >
-                    🪔 Le Mille e una Notte
+                    🇮🇹 Regioni Italiane
                 </motion.h1>
 
                 <motion.p
