@@ -1,0 +1,728 @@
+{
+  "name": "Melevisione Quiz",
+  "title": "La Melevisione – Quiz e curiosità",
+  "questions": [
+    {
+      "id": "melevisione-q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Qual è il bosco incantato dove si incontrano Tonio, Milo e gli altri personaggi della Melevisione?",
+      "options": [
+        "Fantabosco",
+        "Bosco dei Cento Acri",
+        "Villaggio dei Puffi",
+        "Isola che non c'è"
+      ],
+      "correctAnswers": [
+        "Fantabosco"
+      ],
+      "answerDescription": "RaiPlay presenta la Melevisione come il mondo incantato di Milo Cotogno e degli amici del Fantabosco. Fonte: https://www.raiplay.it/programmi/lamelevisione",
+      "timeLimit": 25,
+      "points": 10,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 5
+      }
+    },
+    {
+      "id": "melevisione-q2",
+      "type": "MULTIPLE_SELECT",
+      "question": "Quali di questi personaggi fanno davvero parte della Melevisione? (Seleziona tutte le risposte corrette)",
+      "options": [
+        "Lupo Lucio",
+        "Strega Salamandra",
+        "Lupo Alberto",
+        "Strega Amelia"
+      ],
+      "correctAnswers": [
+        "Lupo Lucio",
+        "Strega Salamandra"
+      ],
+      "answerDescription": "RaiPlay presenta Lupo Lucio in Un lupo senza paura e dedica un episodio della Melevisione alla storia di Strega Salamandra. Fonti: https://www.raiplay.it/video/2012/04/Un-lupo-senza-paura-2bbee050-7dfd-4b6a-b601-44835472f734.html ; https://www.raiplay.it/video/2012/06/La-storia-di-Strega-Salamandra-7c42ce02-0561-43d1-bb6b-3d3ee473403a.html",
+      "timeLimit": 50,
+      "points": 15,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 10
+      }
+    },
+    {
+      "id": "melevisione-q4",
+      "type": "ORDERING",
+      "question": "Riordina la catena di eventi che fa arrivare il lupo prima di Cappuccetto Rosso, nella versione dei Grimm.",
+      "options": [
+        "Il cacciatore libera Cappuccetto e la nonna dalla pancia del lupo.",
+        "La mamma manda Cappuccetto dalla nonna con focaccia e vino.",
+        "Il lupo invita Cappuccetto a raccogliere fiori, poi corre dalla nonna.",
+        "Il lupo inghiotte la nonna e si mette nel suo letto."
+      ],
+      "correctAnswers": [
+        "La mamma manda Cappuccetto dalla nonna con focaccia e vino.",
+        "Il lupo invita Cappuccetto a raccogliere fiori, poi corre dalla nonna.",
+        "Il lupo inghiotte la nonna e si mette nel suo letto.",
+        "Il cacciatore libera Cappuccetto e la nonna dalla pancia del lupo."
+      ],
+      "answerDescription": "Nella versione dei Grimm, la mamma invia Cappuccetto con focaccia e vino; il lupo la distrae con i fiori, raggiunge per primo la nonna e viene poi sconfitto dal cacciatore. Fonte: https://www.grimmstories.com/it/grimm_fiabe/pdf/cappucetto_rosso.pdf",
+      "timeLimit": 60,
+      "points": 15,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 10
+      }
+    },
+    {
+      "id": "melevisione-q3",
+      "type": "MATCHING",
+      "question": "Abbina ogni nome alla creatura giusta.",
+      "options": [
+        {
+          "left": "Abù Zazà",
+          "rightOptions": [
+            "Genio",
+            "Orco",
+            "Folletto",
+            "Fata"
+          ]
+        },
+        {
+          "left": "Rubio",
+          "rightOptions": [
+            "Genio",
+            "Orco",
+            "Folletto",
+            "Fata"
+          ]
+        },
+        {
+          "left": "Milo Cotogno",
+          "rightOptions": [
+            "Genio",
+            "Orco",
+            "Folletto",
+            "Fata"
+          ]
+        },
+        {
+          "left": "Lina",
+          "rightOptions": [
+            "Genio",
+            "Orco",
+            "Folletto",
+            "Fata"
+          ]
+        }
+      ],
+      "correctAnswers": [
+        {
+          "left": "Abù Zazà",
+          "right": "Genio"
+        },
+        {
+          "left": "Rubio",
+          "right": "Orco"
+        },
+        {
+          "left": "Milo Cotogno",
+          "right": "Folletto"
+        },
+        {
+          "left": "Lina",
+          "right": "Fata"
+        }
+      ],
+      "answerDescription": "RaiPlay identifica Genio Abù Zazà e, in un'altra storia, Orco Rubio, Milo come Folletto e Fata Lina come fatina. Fonti: https://www.raiplay.it/video/2012/07/I-tre-desideri-22338865-e9e7-4473-ae85-dfec3dccc6c4.html ; https://www.raiplay.it/video/2012/07/La-visita-di-Orchidea-55b35dae-7363-405a-8f3b-7e1b230a4833.html",
+      "timeLimit": 60,
+      "points": 15,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 10
+      }
+    },
+    {
+      "id": "melevisione-q8",
+      "type": "AUDIO_MULTIPLE_CHOICE",
+      "question": "Riconosci la sigla: a quale programma appartiene?",
+      "audioPath": "/audio/melevisione_audio_1.mp3",
+      "options": [
+        "L'Albero Azzurro",
+        "Pimpa",
+        "La Melevisione",
+        "Art Attack"
+      ],
+      "correctAnswers": [
+        "La Melevisione"
+      ],
+      "answerDescription": "Il clip audio fornito dall'utente è stato identificato come la sigla della Melevisione. La durata misurata è 21,838 secondi; il timer è impostato a 24 secondi. Pagina ufficiale della trasmissione: https://www.raiplay.it/programmi/lamelevisione",
+      "timeLimit": 24,
+      "points": 10,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 6
+      }
+    },
+    {
+      "id": "melevisione-q5",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Chi è il re del Fantabosco?",
+      "options": [
+        "Re Quercia",
+        "Re Tritone",
+        "Re Julien",
+        "Re Artù"
+      ],
+      "correctAnswers": [
+        "Re Quercia"
+      ],
+      "answerDescription": "La pagina dei personaggi della Melevisione Wikia include Re Quercia e RaiPlay archivia puntate come Un'impresa di Re Quercia. Fonti: https://lamelevisione.fandom.com/it/wiki/Melevisione_Wiki ; https://www.raiplay.it/video/2014/01/Unimpresa-di-Re-Quercia---Melevisione-del-030114-d88cb4a3-5973-45f4-a123-b7071ea18e1b.html",
+      "timeLimit": 25,
+      "points": 10,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 5
+      }
+    },
+    {
+      "id": "melevisione-q10",
+      "type": "MULTIPLE_SELECT",
+      "question": "Quali di questi reali fanno parte del Fantabosco? (Seleziona tutte le risposte corrette)",
+      "options": [
+        "Principessa Odessa",
+        "Principe Giglio",
+        "Principessa Peach",
+        "Re Quercia"
+      ],
+      "correctAnswers": [
+        "Principessa Odessa",
+        "Principe Giglio",
+        "Re Quercia"
+      ],
+      "answerDescription": "RaiPlay cita Principessa Odessa, Principe Giglio e Re Quercia in episodi della Melevisione; la Wikia della serie riporta i tre personaggi tra i reali. Fonti: https://www.raiplay.it/video/2012/07/Limpresa-di-Tonio-274f3b65-e53e-481a-951e-b2752bb7ffb3.html ; https://www.raiplay.it/video/2012/08/I-classici-di-melevisione-200812-f0fc744f-a1d0-4511-b79d-59b82619dd08.html ; https://www.raiplay.it/video/2014/01/Unimpresa-di-Re-Quercia---Melevisione-del-030114-d88cb4a3-5973-45f4-a123-b7071ea18e1b.html ; https://lamelevisione.fandom.com/it/wiki/Melevisione_Wiki",
+      "timeLimit": 50,
+      "points": 15,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 10
+      }
+    },
+    {
+      "id": "melevisione-q13",
+      "type": "ORDERING",
+      "question": "Riordina le tappe della fiaba I 3 porcellini.",
+      "options": [
+        "Un porcellino costruisce con i rami; il lupo abbatte la casa e lo divora.",
+        "Un porcellino costruisce una casa di mattoni, che resiste al lupo.",
+        "Il lupo abbatte la casa di paglia e divora il porcellino.",
+        "Un porcellino costruisce una casa di paglia."
+      ],
+      "correctAnswers": [
+        "Un porcellino costruisce una casa di paglia.",
+        "Il lupo abbatte la casa di paglia e divora il porcellino.",
+        "Un porcellino costruisce con i rami; il lupo abbatte la casa e lo divora.",
+        "Un porcellino costruisce una casa di mattoni, che resiste al lupo."
+      ],
+      "answerDescription": "Nella versione di Joseph Jacobs, una casa di paglia viene abbattuta per prima, poi quella di rami; la casa di mattoni resiste al lupo. Fonte: https://en.wikisource.org/wiki/English_Fairy_Tales/The_Story_of_the_Three_Little_Pigs",
+      "timeLimit": 60,
+      "points": 15,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 10
+      }
+    },
+    {
+      "id": "melevisione-q14",
+      "type": "MATCHING",
+      "question": "Abbina ogni fiaba al dettaglio che la rende inconfondibile.",
+      "options": [
+        {
+          "left": "Cenerentola",
+          "rightOptions": [
+            "Mela avvelenata",
+            "Naso che cresce quando mente",
+            "Treccia lunghissima",
+            "Scarpetta di cristallo"
+          ]
+        },
+        {
+          "left": "Biancaneve",
+          "rightOptions": [
+            "Mela avvelenata",
+            "Naso che cresce quando mente",
+            "Treccia lunghissima",
+            "Scarpetta di cristallo"
+          ]
+        },
+        {
+          "left": "Pinocchio",
+          "rightOptions": [
+            "Mela avvelenata",
+            "Naso che cresce quando mente",
+            "Treccia lunghissima",
+            "Scarpetta di cristallo"
+          ]
+        },
+        {
+          "left": "Raperonzolo",
+          "rightOptions": [
+            "Mela avvelenata",
+            "Naso che cresce quando mente",
+            "Treccia lunghissima",
+            "Scarpetta di cristallo"
+          ]
+        }
+      ],
+      "correctAnswers": [
+        {
+          "left": "Cenerentola",
+          "right": "Scarpetta di cristallo"
+        },
+        {
+          "left": "Biancaneve",
+          "right": "Mela avvelenata"
+        },
+        {
+          "left": "Pinocchio",
+          "right": "Naso che cresce quando mente"
+        },
+        {
+          "left": "Raperonzolo",
+          "right": "Treccia lunghissima"
+        }
+      ],
+      "answerDescription": "Le fiabe associano Cenerentola alla scarpetta di cristallo, Biancaneve alla mela avvelenata, Pinocchio al naso che cresce quando mente, e Raperonzolo alla lunga treccia. Fonti: https://en.wikisource.org/wiki/Fairy_tales_(1)/Cinderilla,_or,_The_Little_Glass_Slipper ; https://fairytalez.com/little-snow-white/ ; https://www.britannica.com/topic/Pinocchio ; https://en.wikisource.org/wiki/Grimm%27s_Household_Tales,_Volume_1/Rapunzel",
+      "timeLimit": 60,
+      "points": 15,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 10
+      }
+    },
+    {
+      "id": "melevisione-q12",
+      "type": "AUDIO_MULTIPLE_CHOICE",
+      "question": "Indovina il titolo di questa canzone della Melevisione.",
+      "audioPath": "/audio/melevisione_audio_2.mp3",
+      "options": [
+        "Ninna nanna del Fantabosco",
+        "Inno del Regno del Fantabosco",
+        "Il mondo è mio",
+        "Con la Terra si può!"
+      ],
+      "correctAnswers": [
+        "Inno del Regno del Fantabosco"
+      ],
+      "answerDescription": "RaiPlay identifica il brano come Inno del regno del Fantabosco. La durata misurata del clip fornito dall'utente è 38,374 secondi; il timer è impostato a 45 secondi. Fonte: https://www.raiplay.it/video/2015/04/Inno-del-Regno-del-Fantabosco-661edcdd-de0b-40d7-acf7-5daeaa4d1961.html",
+      "timeLimit": 45,
+      "points": 15,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 12
+      }
+    },
+    {
+      "id": "melevisione-q6",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Tonio Cartonio parte per Città Laggiù: chi arriva al Fantabosco a raccogliere il testimone?",
+      "options": [
+        "Milo Cotogno",
+        "Nina Corteccia",
+        "Lupo Lucio",
+        "Pingu"
+      ],
+      "correctAnswers": [
+        "Milo Cotogno"
+      ],
+      "answerDescription": "La Melevisione Wikia indica che Milo è stato mandato a sostituire Tonio; RaiPlay racconta la partenza di Tonio e il primo giorno di lavoro di Milo. Fonti: https://lamelevisione.fandom.com/it/wiki/Milo_Cotogno ; https://www.raiplay.it/video/2012/07/Un-folletto-partira-9ac4d6da-38bf-4231-b04b-bfe84f011534.html ; https://www.raiplay.it/video/2012/07/La-bibita-misteriosa-b8102e98-bf69-45bd-bf63-a17d7bedc1ff.html",
+      "timeLimit": 25,
+      "points": 10,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 5
+      }
+    },
+    {
+      "id": "melevisione-q15",
+      "type": "MULTIPLE_SELECT",
+      "question": "Quali di questi personaggi femminili fanno parte del Fantabosco? (Seleziona tutte le risposte corrette)",
+      "options": [
+        "Strega Varana",
+        "Balia Bea",
+        "Genietta Shirin",
+        "Fata Lina"
+      ],
+      "correctAnswers": [
+        "Strega Varana",
+        "Balia Bea",
+        "Genietta Shirin",
+        "Fata Lina"
+      ],
+      "answerDescription": "RaiPlay identifica Strega Varana, Balia Bea, la Genietta Shirin e Fata Lina nei rispettivi episodi della Melevisione. Fonti: https://www.raiplay.it/video/2015/03/Un-infermiere-per-la-strega---Melevisione-del-08032015-a3f5e118-a3b9-4bbc-826b-1da7a72c2a88.html ; https://www.raiplay.it/video/2015/05/Melevisione-parte-1-del-2052015-47a1c5fe-5677-4395-bd8c-87716cec161a.html ; https://www.raiplay.it/video/2012/08/Shirin-la-dispettosa-8c3e146b-6639-4ce1-a63f-227c66ff3bbe.html ; https://www.raiplay.it/video/2012/08/Il-segreto-di-Fata-Lina-2dd56afa-4b6a-4227-b8c5-6e245be4fa5f.html",
+      "timeLimit": 50,
+      "points": 15,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 10
+      }
+    },
+    {
+      "id": "melevisione-q17",
+      "type": "ORDERING",
+      "question": "Riordina le tappe della fuga di Hansel e Gretel dalla casa della strega.",
+      "options": [
+        "Gretel spinge la strega nel forno e libera Hansel.",
+        "I fratelli arrivano a una casetta fatta di dolci.",
+        "I bambini tornano a casa portando con sé un tesoro.",
+        "La strega cattura i bambini e rinchiude Hansel."
+      ],
+      "correctAnswers": [
+        "I fratelli arrivano a una casetta fatta di dolci.",
+        "La strega cattura i bambini e rinchiude Hansel.",
+        "Gretel spinge la strega nel forno e libera Hansel.",
+        "I bambini tornano a casa portando con sé un tesoro."
+      ],
+      "answerDescription": "Nella fiaba dei Grimm, Hansel e Gretel arrivano alla casa di dolci, vengono catturati dalla strega, Gretel la spinge nel forno e i fratelli fuggono con i gioielli. Fonte: https://en.wikisource.org/wiki/Grimm%27s_Household_Tales,_Volume_1/H%C3%A4nsel_and_Grethel",
+      "timeLimit": 60,
+      "points": 15,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 10
+      }
+    },
+    {
+      "id": "melevisione-q19",
+      "type": "MATCHING",
+      "question": "Abbina ogni tappa della Melevisione al suo anno.",
+      "options": [
+        {
+          "left": "La serie debutta su Rai 3.",
+          "rightOptions": [
+            "2011",
+            "1999",
+            "2015",
+            "2004"
+          ]
+        },
+        {
+          "left": "Tonio parte e Milo lo sostituisce.",
+          "rightOptions": [
+            "2011",
+            "1999",
+            "2015",
+            "2004"
+          ]
+        },
+        {
+          "left": "La Melevisione passa a Rai Yoyo.",
+          "rightOptions": [
+            "2011",
+            "1999",
+            "2015",
+            "2004"
+          ]
+        },
+        {
+          "left": "Va in onda l’ultima puntata.",
+          "rightOptions": [
+            "2011",
+            "1999",
+            "2015",
+            "2004"
+          ]
+        }
+      ],
+      "correctAnswers": [
+        {
+          "left": "La serie debutta su Rai 3.",
+          "right": "1999"
+        },
+        {
+          "left": "Tonio parte e Milo lo sostituisce.",
+          "right": "2004"
+        },
+        {
+          "left": "La Melevisione passa a Rai Yoyo.",
+          "right": "2011"
+        },
+        {
+          "left": "Va in onda l’ultima puntata.",
+          "right": "2015"
+        }
+      ],
+      "answerDescription": "La Melevisione debutta su Rai 3 nel 1999; Tonio Cartonio lascia il posto a Milo nel 2004; dal 2011 il programma passa a Rai Yoyo; l’ultima puntata va in onda nel 2015. Fonti: https://www.rainews.it/tgr/piemonte/video/2024/12/25-anni-di-fantabosco-un-anniversario-che-infiamma-i-fan-della-melevisione-fee8f57f-0c29-4c94-a19b-3740caab06b2.html ; https://www.unshow.it/la-melevisione-storia",
+      "timeLimit": 60,
+      "points": 15,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 10
+      }
+    },
+    {
+      "id": "melevisione-q23",
+      "type": "AUDIO_MULTIPLE_CHOICE",
+      "question": "Balia Bea a chi sta cantando questa ninna nanna?",
+      "audioPath": "/audio/melevisione_audio_3.mp3",
+      "options": [
+        "Lupo Lucio",
+        "Orchessa Orchidea",
+        "Milo Cotogno",
+        "Re Quercia"
+      ],
+      "correctAnswers": [
+        "Orchessa Orchidea"
+      ],
+      "answerDescription": "L’utente identifica la destinataria come Orchessa Orchidea. La Melevisione Wikia collega l’esecuzione solista di Balia Bea della Ninna nanna del Fantabosco all’episodio Orchidea Mangiagiganti. Fonte: https://lamelevisione.fandom.com/it/wiki/Ninna_nanna_del_Fantabosco",
+      "timeLimit": 40,
+      "points": 15,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 12
+      }
+    },
+    {
+      "id": "melevisione-q7",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Come si chiamava la bibita speciale di Milo Cotogno?",
+      "options": [
+        "Moraviglia",
+        "Burrobirra",
+        "Polisucco",
+        "Succo di zucca"
+      ],
+      "correctAnswers": [
+        "Moraviglia"
+      ],
+      "answerDescription": "RaiPlay descrive la Moraviglia come la bibita speciale di Milo Cotogno. Fonte: https://www.raiplay.it/video/2012/07/La-bibita-misteriosa-b8102e98-bf69-45bd-bf63-a17d7bedc1ff.html",
+      "timeLimit": 25,
+      "points": 10,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 5
+      }
+    },
+    {
+      "id": "melevisione-q16",
+      "type": "MULTIPLE_SELECT",
+      "question": "Qual è la conta pignica corretta da 1 a 10?",
+      "options": [
+        "Uno, Bue, Re, Gatto, Pingue, Lei, Mette, Sotto, Dove, Ceci",
+        "Uno, Due, Tre, Quattro, Cinque, Sei, Sette, Otto, Nove, Dieci",
+        "Ceci, Dove, Sotto, Mette, Lei, Pingue, Gatto, Re, Bue, Uno",
+        "Uno, Re, Pingue, Bue, Dove, Gatto, Ceci, Lei, Sotto, Mette"
+      ],
+      "correctAnswers": [
+        "Uno, Bue, Re, Gatto, Pingue, Lei, Mette, Sotto, Dove, Ceci"
+      ],
+      "answerDescription": "La conta pignica corrisponde a Uno, Bue, Re, Gatto, Pingue, Lei, Mette, Sotto, Dove, Ceci. La Melevisione Wikia elenca la mappatura completa; Esquire ricorda la sequenza fino a Pingue. Fonti: https://lamelevisione.fandom.com/it/wiki/Lista_dei_numeri ; https://www.esquire.com/it/cultura/tv/a25947533/melevisione-20-anni/",
+      "timeLimit": 50,
+      "points": 15,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 10
+      }
+    },
+    {
+      "id": "melevisione-q20",
+      "type": "ORDERING",
+      "question": "Riordina le streghe che si sono succedute nell’antro del Fantabosco, dalla prima all’ultima.",
+      "options": [
+        "Strega Varana",
+        "Strega Rosarospa",
+        "Strega Salamandra"
+      ],
+      "correctAnswers": [
+        "Strega Rosarospa",
+        "Strega Salamandra",
+        "Strega Varana"
+      ],
+      "answerDescription": "Strega Rosarospa fu la prima ad abitare nell’antro del Fantabosco; dopo di lei arrivò Strega Salamandra e successivamente Strega Varana. Fonti: https://lamelevisione.fandom.com/it/wiki/Strega_Rosarospa ; https://lamelevisione.fandom.com/it/wiki/Strega_Salamandra ; https://lamelevisione.fandom.com/it/wiki/Strega_Varana ; https://www.tognolini.online/tv/mel/mel-s027.html",
+      "timeLimit": 50,
+      "points": 15,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 10
+      }
+    },
+    {
+      "id": "melevisione-q9",
+      "type": "MULTIPLE_CHOICE",
+      "question": "In quale rete Rai è andata in onda la prima puntata della Melevisione?",
+      "options": [
+        "Rai 1",
+        "Rai 2",
+        "Rai 3",
+        "Rai Yoyo"
+      ],
+      "correctAnswers": [
+        "Rai 3"
+      ],
+      "answerDescription": "Rai News TGR Piemonte riporta che la prima puntata della Melevisione andò in onda su Rai 3 nel 1999. Fonte: https://www.rainews.it/tgr/piemonte/video/2024/12/25-anni-di-fantabosco-un-anniversario-che-infiamma-i-fan-della-melevisione-fee8f57f-0c29-4c94-a19b-3740caab06b2.html",
+      "timeLimit": 25,
+      "points": 10,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 5
+      }
+    },
+    {
+      "id": "melevisione-q22",
+      "type": "MATCHING",
+      "question": "Abbina ogni personaggio al programma per bambini a cui è legato.",
+      "options": [
+        {
+          "left": "Tonio Cartonio",
+          "rightOptions": [
+            "Bim Bum Bam",
+            "L’Albero Azzurro",
+            "La Melevisione"
+          ]
+        },
+        {
+          "left": "Dodò",
+          "rightOptions": [
+            "Bim Bum Bam",
+            "L’Albero Azzurro",
+            "La Melevisione"
+          ]
+        },
+        {
+          "left": "Uan",
+          "rightOptions": [
+            "Bim Bum Bam",
+            "L’Albero Azzurro",
+            "La Melevisione"
+          ]
+        }
+      ],
+      "correctAnswers": [
+        {
+          "left": "Tonio Cartonio",
+          "right": "La Melevisione"
+        },
+        {
+          "left": "Dodò",
+          "right": "L’Albero Azzurro"
+        },
+        {
+          "left": "Uan",
+          "right": "Bim Bum Bam"
+        }
+      ],
+      "answerDescription": "RaiPlay documenta Tonio Cartonio ne La Melevisione e Dodò ne L’Albero Azzurro; TGcom24 identifica Uan come mascotte di Bim Bum Bam. Fonti: https://www.raiplay.it/video/2012/07/Un-folletto-partira-9ac4d6da-38bf-4231-b04b-bfe84f011534.html ; https://www.raiplay.it/raiplay/programmi/lalberoazzurro/ ; https://www.tgcom24.mediaset.it/televisione/uan-pupazzo-amato-bim-bum-bam_101099904-202502k.shtml",
+      "timeLimit": 60,
+      "points": 15,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 10
+      }
+    },
+    {
+      "id": "melevisione-q11",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Nel programma Rai per bambini L'Albero Azzurro, come si chiama il pupazzo protagonista?",
+      "options": [
+        "Dodò",
+        "Tonio Cartonio",
+        "Pimpa",
+        "Topo Gigio"
+      ],
+      "correctAnswers": [
+        "Dodò"
+      ],
+      "answerDescription": "La pagina ufficiale di RaiPlay presenta L'Albero Azzurro in compagnia di Dodò e dei suoi amici. Fonte: https://www.raiplay.it/raiplay/programmi/lalberoazzurro/",
+      "timeLimit": 25,
+      "points": 10,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 5
+      }
+    },
+    {
+      "id": "melevisione-q18",
+      "type": "MULTIPLE_SELECT",
+      "question": "Quali curiosità sulle cartalillere del Fantabosco sono vere? (Seleziona tutte le risposte corrette)",
+      "options": [
+        "Sono le prime banconote del Fantabosco.",
+        "Portano l’effigie di Re Giglio.",
+        "Vermio prova a falsificarle.",
+        "Sono le monete che raccoglie Super Mario nel Regno dei Funghi."
+      ],
+      "correctAnswers": [
+        "Sono le prime banconote del Fantabosco.",
+        "Portano l’effigie di Re Giglio.",
+        "Vermio prova a falsificarle."
+      ],
+      "answerDescription": "RaiPlay descrive le cartalillere come le prime banconote del Fantabosco, con l’effigie di Re Giglio; Vermio prova a falsificarle. Fonte: https://www.raiplay.it/video/2015/04/Melevisione-1-del-250415-c548fdef-9d8d-4dd5-b893-32ad6fba5c63.html",
+      "timeLimit": 50,
+      "points": 15,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 10
+      }
+    },
+    {
+      "id": "melevisione-q25",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Di che colore è la Scivolizia?",
+      "options": [
+        "Verde",
+        "Gialla",
+        "Viola",
+        "Blu"
+      ],
+      "correctAnswers": [
+        "Gialla"
+      ],
+      "answerDescription": "La lista delle bibite della Melevisione indica che la Scivolizia è gialla. Fonte: https://lamelevisione.fandom.com/it/wiki/Lista_delle_bibite",
+      "timeLimit": 25,
+      "points": 10,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 5
+      }
+    },
+    {
+      "id": "melevisione-q21",
+      "type": "ORDERING",
+      "question": "Riordina i primi quattro mesi dell’anno secondo il calendario del Fantabosco.",
+      "options": [
+        "Profumoso",
+        "Nevaio",
+        "Nuovile",
+        "Mascheraio"
+      ],
+      "correctAnswers": [
+        "Nevaio",
+        "Mascheraio",
+        "Profumoso",
+        "Nuovile"
+      ],
+      "answerDescription": "Nel calendario del Fantabosco, gennaio è Nevaio, febbraio Mascheraio, marzo Profumoso e aprile Nuovile. Fonte: https://lamelevisione.fandom.com/it/wiki/Lista_dei_nomi_e_delle_misure_del_tempo",
+      "timeLimit": 60,
+      "points": 15,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 10
+      }
+    },
+    {
+      "id": "melevisione-q24",
+      "type": "AUDIO_MULTIPLE_CHOICE",
+      "question": "In che occasione Tonio Cartonio fa questo discorso a chi lo guarda da casa?",
+      "audioPath": "/audio/melevisione_audio_4.mp3",
+      "options": [
+        "Nel giorno del suo addio al Fantabosco, prima di partire per Città Laggiù.",
+        "Quando Milo arriva per la prima volta al chiosco.",
+        "Durante una festa per il compleanno di Re Quercia.",
+        "Dopo una sfida con Lupo Lucio."
+      ],
+      "correctAnswers": [
+        "Nel giorno del suo addio al Fantabosco, prima di partire per Città Laggiù."
+      ],
+      "answerDescription": "RaiPlay descrive L’impresa di Tonio come il giorno della sua partenza; Un folletto partirà racconta che il folletto deve partire per Città Laggiù. Fonti: https://www.raiplay.it/video/2012/07/Limpresa-di-Tonio-274f3b65-e53e-481a-951e-b2752bb7ffb3.html ; https://www.raiplay.it/video/2012/07/Un-folletto-partira-9ac4d6da-38bf-4231-b04b-bfe84f011534.html",
+      "timeLimit": 40,
+      "points": 15,
+      "speedBonus": {
+        "mode": "linear",
+        "maxBonus": 12
+      }
+    }
+  ]
+}

@@ -51,8 +51,11 @@ export default function AdminDashboard() {
     const [lastLeaderboard, setLastLeaderboard] = useState<any[]>([]);
     const [loadingLeaderboard, setLoadingLeaderboard] = useState(false);
 
-    const [availableQuizzes] = useState(['quiz_regioni_italiane']);
-    const [selectedQuiz, setSelectedQuiz] = useState(availableQuizzes[0]);
+    const [availableQuizzes] = useState([
+        { id: 'quiz_regioni_italiane', label: 'Quiz Regioni Italiane (edizione precedente)' },
+        { id: 'melevisione_quiz', label: 'La Melevisione – Quiz e curiosità' },
+    ]);
+    const [selectedQuiz, setSelectedQuiz] = useState(availableQuizzes[0].id);
 
     // Contest UI state
     const [selectedContestToStart, setSelectedContestToStart] = useState<string>(
@@ -544,8 +547,8 @@ export default function AdminDashboard() {
                                 className="m-2 border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
                             >
                                 {availableQuizzes.map((quiz) => (
-                                    <option key={quiz} value={quiz}>
-                                        Quiz Regioni Italiane (edizione precedente)
+                                    <option key={quiz.id} value={quiz.id}>
+                                        {quiz.label}
                                     </option>
                                 ))}
                             </select>
