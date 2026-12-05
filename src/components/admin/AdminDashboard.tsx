@@ -5,6 +5,7 @@ import { supabase } from '@/lib/supabaseClient';
 import { useAuth } from '@/store/useUserStore';
 import contestConfig from '@/data/contest_options.json';
 import { getServerClockOffsetMs, nowSynced } from '@/utils/serverClock';
+import type { ContestConfig as ContestDefinition } from '@/utils/contest';
 
 interface ContestState {
     id: string;
@@ -24,20 +25,12 @@ interface QuizState {
     ended_at?: string;
 }
 
-type ContestConfig = {
-    [key: string]: {
-        title: string;
-        description: string;
-        maxVotes: number;
-        pointsPerVote: number[];
-        options: string[];
-    };
-};
+type ContestConfig = Record<string, ContestDefinition>;
 
 const CONTEST_CATEGORIES = Object.keys(contestConfig as ContestConfig);
 
 export default function AdminDashboard() {
-    const { user, loading, role } = useAuth();
+    const { loading, role } = useAuth();
 
     const [quizState, setQuizState] = useState<QuizState | null>(null);
     const [contestState, setContestState] = useState<ContestState | null>(null);
@@ -63,15 +56,21 @@ export default function AdminDashboard() {
 
     // Contest UI state
     const [selectedContestToStart, setSelectedContestToStart] = useState<string>(
-        (CONTEST_CATEGORIES[0] as string) ?? 'COSPLAY',
+        (CONTEST_CATEGORIES[0] as string) ?? '',
     );
     const [selectedContestToView, setSelectedContestToView] = useState<string>(
-        (CONTEST_CATEGORIES[0] as string) ?? 'COSPLAY',
+        (CONTEST_CATEGORIES[0] as string) ?? '',
     );
     const [contestLeaderboard, setContestLeaderboard] = useState<any[]>([]);
     const [loadingContestLeaderboard, setLoadingContestLeaderboard] = useState(false);
+    const [activeContestCategory, setActiveContestCategory] = useState<string | null>(null);
+    const [activeContestError, setActiveContestError] = useState(false);
     const [finalContestLeaderboard, setFinalContestLeaderboard] = useState<any[]>([]);
     const [loadingFinalContest, setLoadingFinalContest] = useState(false);
+    const [finalContestCategory, setFinalContestCategory] = useState<string | null>(null);
+    const [finalContestError, setFinalContestError] = useState(false);
+    const [contestActionError, setContestActionError] = useState('');
+    const [contestActionPending, setContestActionPending] = useState(false);
     const channelRef = useRef<any>(null);
 
     // =======================
@@ -279,16 +278,23 @@ export default function AdminDashboard() {
     // Classifica contest attivo
     // =======================
     useEffect(() => {
+        let cancelled = false;
         const fetchContestLeaderboard = async () => {
             if (!contestState?.category) return;
 
             setLoadingContestLeaderboard(true);
+            setContestLeaderboard([]);
+            setActiveContestCategory(null);
+            setActiveContestError(false);
             const { data, error } = await supabase.rpc('get_contest_leaderboard', {
                 p_category: contestState.category,
             });
 
+            if (cancelled) return;
+            setActiveContestCategory(contestState.category);
             if (error) {
                 console.error('Errore get_contest_leaderboard:', error);
+                setActiveContestError(true);
                 setContestLeaderboard([]);
                 setLoadingContestLeaderboard(false);
                 return;
@@ -299,33 +305,43 @@ export default function AdminDashboard() {
         };
 
         fetchContestLeaderboard();
+        return () => { cancelled = true; };
     }, [contestState?.category]);
 
     // =======================
     // Classifica finale contest (quando non c'è nulla attivo)
     // =======================
     useEffect(() => {
+        let cancelled = false;
         const fetchFinalContestLeaderboard = async () => {
             if (quizState || contestState) return;
             if (inactiveTab !== 'contest') return;
 
             setLoadingFinalContest(true);
+            setFinalContestLeaderboard([]);
+            setFinalContestCategory(null);
+            setFinalContestError(false);
             const { data, error } = await supabase.rpc('get_contest_leaderboard', {
                 p_category: selectedContestToView,
             });
 
+            if (cancelled) return;
             if (error) {
                 console.error('Errore get_contest_leaderboard (final):', error);
+                setFinalContestError(true);
                 setFinalContestLeaderboard([]);
+                setFinalContestCategory(selectedContestToView);
                 setLoadingFinalContest(false);
                 return;
             }
 
             setFinalContestLeaderboard(data ?? []);
+            setFinalContestCategory(selectedContestToView);
             setLoadingFinalContest(false);
         };
 
         fetchFinalContestLeaderboard();
+        return () => { cancelled = true; };
     }, [quizState, contestState, inactiveTab, selectedContestToView]);
 
     // =======================
@@ -414,11 +430,14 @@ export default function AdminDashboard() {
     // Avvio / chiusura contest
     // =======================
     const startContest = async () => {
+        if (contestActionPending || !CONTEST_CATEGORIES.includes(selectedContestToStart)) return;
         if (quizState) {
             alert('❌ Non puoi avviare una votazione mentre un quiz è attivo.');
             return;
         }
 
+        setContestActionPending(true);
+        setContestActionError('');
         try {
             await supabase.from('contest_state').update({ is_active: false }).eq('is_active', true);
 
@@ -438,12 +457,17 @@ export default function AdminDashboard() {
             setContestLeaderboard([]);
         } catch (err) {
             console.error('Errore avvio contest:', err);
+            setContestActionError('Impossibile avviare la votazione. Riprova.');
+        } finally {
+            setContestActionPending(false);
         }
     };
 
     const closeContest = async () => {
-        if (!contestState) return;
+        if (!contestState || contestActionPending) return;
 
+        setContestActionPending(true);
+        setContestActionError('');
         try {
             const { error } = await supabase
                 .from('contest_state')
@@ -454,9 +478,13 @@ export default function AdminDashboard() {
 
             setContestState(null);
             channelRef.current?.send({ type: 'broadcast', event: 'contest_state', payload: null });
+            if (CONTEST_CATEGORIES.includes(contestState.category)) setSelectedContestToView(contestState.category);
             setInactiveTab('contest');
         } catch (err) {
             console.error('Errore chiusura contest:', err);
+            setContestActionError('Impossibile terminare la votazione. Riprova.');
+        } finally {
+            setContestActionPending(false);
         }
     };
 
@@ -485,7 +513,7 @@ export default function AdminDashboard() {
             <main className="max-w-4xl mx-auto p-6">
                 <h1 className="text-2xl font-bold text-white mb-6 text-center">Dashboard Admin</h1>
 
-                <div className="flex justify-center mb-6 border-b border-white/20">
+                <div className="flex flex-wrap justify-center mb-6 border-b border-white/20">
                     {['start', 'leaderboard', 'contest'].map((tab) => (
                         <button
                             key={tab}
@@ -506,7 +534,7 @@ export default function AdminDashboard() {
                 </div>
 
                 {inactiveTab === 'start' && (
-                    <div className="bg-white shadow-lg rounded-lg p-8 border border-gray-200 text-center">
+                    <div className="forest-card bg-white shadow-lg rounded-lg p-6 sm:p-8 border border-gray-200 text-center">
                         <h2 className="text-lg font-semibold text-gray-700 mb-4">Nessun quiz attivo</h2>
                         <label className="text-gray-700 font-medium">
                             Seleziona un quiz:
@@ -517,7 +545,7 @@ export default function AdminDashboard() {
                             >
                                 {availableQuizzes.map((quiz) => (
                                     <option key={quiz} value={quiz}>
-                                        {quiz}
+                                        Quiz Regioni Italiane (edizione precedente)
                                     </option>
                                 ))}
                             </select>
@@ -532,7 +560,7 @@ export default function AdminDashboard() {
                 )}
 
                 {inactiveTab === 'leaderboard' && (
-                    <div className="bg-white shadow-lg rounded-lg p-8 border border-gray-200">
+                    <div className="forest-card overflow-x-auto bg-white shadow-lg rounded-lg p-6 sm:p-8 border border-gray-200">
                         <h2 className="text-lg font-semibold text-gray-700 mb-4">Ultima classifica</h2>
                         {loadingLeaderboard ? (
                             <p className="text-gray-500 text-center">Caricamento...</p>
@@ -569,7 +597,7 @@ export default function AdminDashboard() {
                 )}
 
                 {inactiveTab === 'contest' && (
-                    <div className="bg-white shadow-lg rounded-lg p-8 border border-gray-200">
+                    <div className="forest-card overflow-x-auto bg-white shadow-lg rounded-lg p-6 sm:p-8 border border-gray-200">
                         <h2 className="text-lg font-semibold text-gray-700 mb-6 text-center">Votazioni</h2>
 
                         {/* Avvia nuova votazione */}
@@ -591,7 +619,7 @@ export default function AdminDashboard() {
                                             const cfg = (contestConfig as ContestConfig)[key];
                                             return (
                                                 <option key={key} value={key}>
-                                                    {cfg?.title ?? key}
+                                                    {cfg?.title ?? 'Categoria non disponibile'}
                                                 </option>
                                             );
                                         })}
@@ -599,11 +627,13 @@ export default function AdminDashboard() {
                                 </label>
                                 <button
                                     onClick={startContest}
+                                    disabled={contestActionPending}
                                     className="bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-white px-6 py-2 rounded-md font-semibold transition-all"
                                 >
-                                    Avvia votazione
+                                    {contestActionPending ? 'Avvio in corso…' : 'Avvia votazione'}
                                 </button>
                             </div>
+                            {contestActionError && <p role="alert" className="text-red-700 mt-2">{contestActionError}</p>}
                             <p className="text-sm text-gray-500 mt-2">
                                 {(contestConfig as ContestConfig)[selectedContestToStart]?.description}
                             </p>
@@ -624,7 +654,7 @@ export default function AdminDashboard() {
                                             const cfg = (contestConfig as ContestConfig)[key];
                                             return (
                                                 <option key={key} value={key}>
-                                                    {cfg?.title ?? key}
+                                                    {cfg?.title ?? 'Categoria non disponibile'}
                                                 </option>
                                             );
                                         })}
@@ -632,8 +662,10 @@ export default function AdminDashboard() {
                                 </label>
                             </div>
 
-                            {loadingFinalContest ? (
+                            {loadingFinalContest || finalContestCategory !== selectedContestToView ? (
                                 <p className="text-gray-500 text-center">Caricamento classifica...</p>
+                            ) : finalContestError ? (
+                                <p role="alert" className="text-red-700 text-center">Impossibile caricare la classifica.</p>
                             ) : finalContestLeaderboard.length === 0 ? (
                                 <p className="text-gray-500 text-center">
                                     Nessuna votazione registrata per questa categoria.
@@ -695,7 +727,7 @@ export default function AdminDashboard() {
                 </div>
 
                 {activeTab === 'question' && (
-                    <div className="bg-white shadow-md rounded-lg p-6 border border-gray-200">
+                    <div className="forest-card overflow-x-auto bg-white shadow-md rounded-lg p-6 border border-gray-200">
                         <p className="text-sm text-green-600 mb-2">
                             🟢 Domanda {currentIndex} di {questions.length}
                         </p>
@@ -743,7 +775,7 @@ export default function AdminDashboard() {
                 )}
 
                 {activeTab === 'leaderboard' && (
-                    <div className="bg-white shadow-md rounded-lg p-6 border border-gray-200">
+                    <div className="forest-card overflow-x-auto bg-white shadow-md rounded-lg p-6 border border-gray-200">
                         <h2 className="text-lg font-semibold text-gray-700 mb-4">Classifica parziale</h2>
                         {leaderboard.length === 0 ? (
                             <p className="text-gray-500 text-center">Nessun dato disponibile.</p>
@@ -788,15 +820,17 @@ export default function AdminDashboard() {
             <main className="max-w-4xl mx-auto p-6">
                 <h1 className="text-2xl font-bold text-white mb-6">Dashboard Admin</h1>
 
-                <div className="bg-white shadow-md rounded-lg p-6 border border-gray-200">
+                <div className="forest-card overflow-x-auto bg-white shadow-md rounded-lg p-6 border border-gray-200">
                     <p className="text-sm text-green-600 mb-2">
-                        🟢 Votazione attiva: {cfg?.title ?? contestState.category}
+                        🟢 Votazione attiva: {cfg?.title ?? 'categoria non disponibile'}
                     </p>
                     <p className="text-gray-600 mb-4">{cfg?.description}</p>
 
                     <h2 className="text-lg font-semibold text-gray-700 mb-3">Classifica provvisoria</h2>
-                    {loadingContestLeaderboard ? (
+                    {loadingContestLeaderboard || activeContestCategory !== contestState.category ? (
                         <p className="text-gray-500 text-center">Caricamento classifica...</p>
+                    ) : activeContestError ? (
+                        <p role="alert" className="text-red-700 text-center">Impossibile caricare la classifica.</p>
                     ) : contestLeaderboard.length === 0 ? (
                         <p className="text-gray-500 text-center">Nessun voto ricevuto finora.</p>
                     ) : (
@@ -825,10 +859,12 @@ export default function AdminDashboard() {
 
                     <button
                         onClick={closeContest}
+                        disabled={contestActionPending}
                         className="bg-[var(--color-secondary)] text-white px-4 py-2 rounded-md font-medium hover:bg-[var(--color-secondary-hover)] transition-all"
                     >
-                        Termina votazione
+                        {contestActionPending ? 'Chiusura in corso…' : 'Termina votazione'}
                     </button>
+                    {contestActionError && <p role="alert" className="text-red-700 mt-2">{contestActionError}</p>}
                 </div>
             </main>
         );

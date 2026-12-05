@@ -4,7 +4,7 @@ import { supabase } from '@/lib/supabaseClient';
 import { useAuth } from '@/store/useUserStore';
 
 export default function Navbar() {
-    const { user, session, loading, role } = useAuth();
+    const { session, loading } = useAuth();
 
     const handleLogout = async () => {
         try {
@@ -25,41 +25,15 @@ export default function Navbar() {
     if (loading) return null;
 
     return (
-        <header className="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-[var(--color-secondary)] shadow-sm">
-            <nav className="max-w-7xl mx-auto flex justify-between items-center px-6 py-3">
-                {/* Logo a tema "Regioni Italiane" */}
+        <header className="forest-header sticky top-0 z-50">
+            <nav className="max-w-7xl mx-auto flex justify-between items-center gap-2 px-4 sm:px-6 py-3">
                 <Link
                     href="/"
-                    className="flex items-center gap-2 text-xl font-semibold text-gray-900 tracking-tight hover:text-[var(--color-primary)] transition-colors"
+                    className="flex items-center gap-2 text-lg sm:text-xl font-bold text-gray-900 tracking-tight hover:text-[var(--color-primary)] transition-colors"
                 >
-                    <span>
-                        Quiz<span className="text-[var(--color-primary)]">App</span>
-                    </span>
-
-                    {/* Bandiera Italia (immagine SVG: le emoji-bandiera non vengono
-                        renderizzate come bandiera su Windows, ma come testo "IT") */}
-                    <img src="/images/it-flag.svg" alt="Italia" className="h-5 w-auto -mt-1" />
+                    <span aria-hidden="true">🍄</span>
+                    <span>Quiz<span className="text-[var(--color-primary)]">App</span></span>
                 </Link>
-
-                {/* Navigation Links */}
-                {/*<div className="hidden sm:flex items-center gap-6">*/}
-                {/*    {user && role === 'user' && (*/}
-                {/*        <Link*/}
-                {/*            href="/quiz"*/}
-                {/*            className="text-gray-700 hover:text-[var(--color-primary)] font-medium transition-colors"*/}
-                {/*        >*/}
-                {/*            Quiz*/}
-                {/*        </Link>*/}
-                {/*    )}*/}
-                {/*    {user && role === 'admin' && (*/}
-                {/*        <Link*/}
-                {/*            href="/admin"*/}
-                {/*            className="text-gray-700 hover:text-[var(--color-primary)] font-medium transition-colors"*/}
-                {/*        >*/}
-                {/*            Admin*/}
-                {/*        </Link>*/}
-                {/*    )}*/}
-                {/*</div>*/}
 
                 {/* Auth Buttons */}
                 <div className="flex items-center gap-3">

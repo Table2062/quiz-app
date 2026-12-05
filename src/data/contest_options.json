@@ -1,77 +1,23 @@
 {
-  "COSPLAY": {
-    "title": "Regioni Italiane - Cosplay Contest 🎭",
-    "description": "Vota i migliori cosplay della serata! Ogni utente può scegliere 5 partecipanti (12, 10, 8, 7, 6 punti).",
+  "FANTABOSCO_COSPLAY": {
+    "title": "COSPLAY",
+    "description": "Scegli 5 cosplay in ordine di preferenza: 12, 10, 8, 7 e 6 punti.",
     "maxVotes": 5,
-    "pointsPerVote": [
-      12,
-      10,
-      8,
-      7,
-      6
-    ],
-    "options": [
-      "Pepah",
-      "Chiara",
-      "Davide F.",
-      "Eugenia",
-      "Maurizio",
-      "Salvo",
-      "Luigi",
-      "Alessandro",
-      "Mate",
-      "Simone",
-      "Ginger",
-      "Enrico",
-      "Serena"
-    ]
+    "pointsPerVote": [12, 10, 8, 7, 6],
+    "options": ["Pepah", "Chiara", "Davide F", "Eugenia", "Maurizio", "Cristian", "Flavio", "Ginger", "Mary"]
   },
-  "CIBO_SALATO": {
-    "title": "Regioni Italiane - Contest Cibo Salato 🧀",
-    "description": "Vota i migliori piatti salati della serata! Ogni utente può scegliere 3 partecipanti (12, 10, 8 punti).",
+  "FANTABOSCO_BEVANDA": {
+    "title": "BEVANDA",
+    "description": "Scegli 3 bevande in ordine di preferenza: 12, 10 e 8 punti.",
     "maxVotes": 3,
-    "pointsPerVote": [
-      12,
-      10,
-      8
-    ],
-    "options": [
-      "Pepah",
-      "Chiara",
-      "Davide F.",
-      "Eugenia",
-      "Maurizio",
-      "Salvo",
-      "Luigi",
-      "Alessandro",
-      "Mate",
-      "Simone",
-      "Ginger",
-      "Enrico",
-      "Serena"
-    ]
+    "pointsPerVote": [12, 10, 8],
+    "options": ["Pepah", "Chiara", "Davide F", "Eugenia", "Maurizio", "Cristian", "Flavio", "Ginger", "Mary"]
   },
-  "CIBO_DOLCE": {
-    "title": "Regioni Italiane - Contest Cibo Dolce 🍰",
-    "description": "Vota il miglior dolce della serata! Ogni utente può scegliere 1 solo partecipante (12 punti).",
-    "maxVotes": 1,
-    "pointsPerVote": [
-      12
-    ],
-    "options": [
-      "Pepah",
-      "Chiara",
-      "Davide F.",
-      "Eugenia",
-      "Maurizio",
-      "Salvo",
-      "Luigi",
-      "Alessandro",
-      "Mate",
-      "Simone",
-      "Ginger",
-      "Enrico",
-      "Serena"
-    ]
+  "FANTABOSCO_DOLCE": {
+    "title": "DOLCE",
+    "description": "Scegli 3 dolci in ordine di preferenza: 12, 10 e 8 punti.",
+    "maxVotes": 3,
+    "pointsPerVote": [12, 10, 8],
+    "options": ["Pepah", "Chiara", "Davide F", "Eugenia", "Maurizio", "Cristian", "Flavio", "Ginger", "Mary"]
   }
 }

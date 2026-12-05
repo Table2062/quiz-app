@@ -1,10 +1,12 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { supabase } from '@/lib/supabaseClient';
 import { Question } from '@/types/QuestionProps';
 import { renderQuestion } from '@/utils/renderQuestion';
 import { useAuth } from '@/store/useUserStore';
 import { getServerClockOffsetMs, nowSynced } from '@/utils/serverClock';
+import contestConfig from '@/data/contest_options.json';
+import { eligibleCandidates, validBallot, type ContestConfig } from '@/utils/contest';
 
 interface ContestState {
     id: string;
@@ -38,31 +40,51 @@ export default function QuizPageContent() {
     const [finalLoading, setFinalLoading] = useState(false);
 
     // Contest
-    const [userContestName, setUserContestName] = useState<string>('');
-    const [contestCandidates, setContestCandidates] = useState<string[]>([]);
+    const [identity, setIdentity] = useState<{ userId: string; name: string | null; error: boolean } | null>(null);
     const [selectedVotes, setSelectedVotes] = useState<string[]>([]);
     const [submitted, setSubmitted] = useState<boolean>(false);
     const [alreadyVoted, setAlreadyVoted] = useState<boolean>(false);
-    const [contestMaxVotes, setContestMaxVotes] = useState<number>(5);
-    const [contestPointsPerVote, setContestPointsPerVote] = useState<number[]>([12, 10, 8, 7, 6]);
+    const [voteCheck, setVoteCheck] = useState<{ key: string; error: boolean } | null>(null);
+    const [voteError, setVoteError] = useState('');
+    const [sending, setSending] = useState(false);
+    const sendingRef = useRef(false);
+    const config = contestState ? (contestConfig as Record<string, ContestConfig>)[contestState.category] : undefined;
+    const identityReady = !!user && identity?.userId === user.id;
+    const name = identityReady ? identity?.name ?? null : null;
+    const candidates = eligibleCandidates(config, name);
+    const ballotKey = contestState && user ? `${contestState.id}:${contestState.category}:${user.id}` : '';
+    const ballotKeyRef = useRef(ballotKey);
+    ballotKeyRef.current = ballotKey;
+    const voteCheckReady = voteCheck?.key === ballotKey && !voteCheck.error;
+    const ballotReady = identityReady && !identity?.error && !!candidates && voteCheckReady;
+    const canSubmit = ballotReady && !submitted && !sending && validBallot(config, name, selectedVotes);
 
     useEffect(() => {
+        let cancelled = false;
         const fetchName = async () => {
-            if (user) {
-                const { data } = await supabase
-                    .from('users')
-                    .select('name')
-                    .eq('id', user.id)
-                    .single();
-                setUserContestName(data?.name ?? '');
+            if (user?.id) {
+                const userId = user.id;
+                try {
+                    const { data, error } = await supabase
+                        .from('users')
+                        .select('name')
+                        .eq('id', userId)
+                        .maybeSingle();
+                    if (!cancelled) setIdentity({ userId, name: data?.name ?? null, error: !!error });
+                } catch {
+                    if (!cancelled) setIdentity({ userId, name: null, error: true });
+                }
             }
         };
         fetchName();
-    }, [user]);
+        return () => { cancelled = true; };
+    }, [user?.id]);
 
     // ==============================================================
     // 🔹 Load quiz + contest state (realtime + polling)
     // ==============================================================
+    const contestCategory = contestState?.category;
+    const userId = user?.id;
     useEffect(() => {
         let channel: ReturnType<typeof supabase.channel> | null = null;
 
@@ -150,18 +172,6 @@ export default function QuizPageContent() {
             setLastQuizName(quizState.quiz_name);
         }
     }, [quizState?.quiz_name]);
-
-    // ==============================================================
-    // 🔹 Reset contest SOLO quando cambia contest
-    // ==============================================================
-    useEffect(() => {
-        setContestCandidates([]);
-        setSelectedVotes([]);
-        setSubmitted(false);
-        setAlreadyVoted(false);
-        setContestMaxVotes(5);
-        setContestPointsPerVote([12, 10, 8, 7, 6]);
-    }, [contestState?.id]);
 
     // ==============================================================
     // 🔹 Carica quiz JSON
@@ -275,51 +285,41 @@ export default function QuizPageContent() {
     };
 
     // ==============================================================
-    // 🔹 Load contest options
-    // ==============================================================
-    useEffect(() => {
-        const loadContestOptions = async () => {
-            if (!contestState?.category) return;
-
-            const res = await fetch('/data/contest_options.json');
-            const json = await res.json();
-
-            const raw = json[contestState.category];
-            const options = Array.isArray(raw) ? raw : raw?.options ?? [];
-            const maxVotes = Array.isArray(raw) ? 5 : raw?.maxVotes ?? 5;
-            const pointsPerVote = Array.isArray(raw) ? [12, 10, 8, 7, 6] : raw?.pointsPerVote ?? [12, 10, 8, 7, 6];
-
-            setContestCandidates(options);
-            setContestMaxVotes(maxVotes);
-            setContestPointsPerVote(pointsPerVote);
-        };
-
-        loadContestOptions();
-    }, [contestState?.category]);
-
-    // ==============================================================
     // 🔹 Check: utente ha già votato (ORDINATO 🥇🥈🥉)
     // ==============================================================
     useEffect(() => {
+        let cancelled = false;
+        setVoteCheck(null);
+        setSelectedVotes([]);
+        setSubmitted(false);
+        setAlreadyVoted(false);
+        setVoteError('');
         const checkIfAlreadyVoted = async () => {
-            if (!contestState || !user) return;
+            if (!contestCategory || !userId || !ballotKey) return;
 
-            const { data } = await supabase
-                .from('contest_votes')
-                .select('candidate, points')
-                .eq('user_id', user.id)
-                .eq('category', contestState.category)
-                .order('points', { ascending: false });
+            try {
+                const { data, error } = await supabase
+                    .from('contest_votes')
+                    .select('candidate, points')
+                    .eq('user_id', userId)
+                    .eq('category', contestCategory)
+                    .order('points', { ascending: false });
 
-            if (data && data.length > 0) {
-                setAlreadyVoted(true);
-                setSubmitted(true);
-                setSelectedVotes(data.map((v) => v.candidate));
+                if (cancelled) return;
+                if (data && data.length > 0) {
+                    setAlreadyVoted(true);
+                    setSubmitted(true);
+                    setSelectedVotes(data.map((v) => v.candidate));
+                }
+                setVoteCheck({ key: ballotKey, error: !!error });
+            } catch {
+                if (!cancelled) setVoteCheck({ key: ballotKey, error: true });
             }
         };
 
         checkIfAlreadyVoted();
-    }, [contestState?.category, user?.id]);
+        return () => { cancelled = true; };
+    }, [ballotKey, contestCategory, userId]);
 
     // ==============================================================
     // 🔹 Indicatore "scorri per altre opzioni" nel contest
@@ -345,23 +345,35 @@ export default function QuizPageContent() {
             window.removeEventListener('scroll', checkScroll);
             window.removeEventListener('resize', checkScroll);
         };
-    }, [contestState, contestCandidates.length]);
+    }, [contestState, candidates?.length]);
 
     // ==============================================================
     // 🔹 Submit voto contest
     // ==============================================================
     const handleContestVote = async () => {
-        if (!contestState || !user || submitted || selectedVotes.length < contestMaxVotes) return;
+        if (!contestState || !user || !config || !canSubmit || sendingRef.current ||
+            !validBallot(config, name, selectedVotes)) return;
+        sendingRef.current = true;
+        setSending(true);
+        setVoteError('');
 
         const rows = selectedVotes.map((candidate, idx) => ({
             user_id: user.id,
             category: contestState.category,
             candidate,
-            points: contestPointsPerVote[idx] ?? 0,
+            points: config.pointsPerVote[idx],
         }));
 
-        const { error } = await supabase.from('contest_votes').insert(rows);
-        if (!error) setSubmitted(true);
+        try {
+            const { error } = await supabase.from('contest_votes').insert(rows);
+            if (error) throw error;
+            if (ballotKeyRef.current === ballotKey) setSubmitted(true);
+        } catch {
+            if (ballotKeyRef.current === ballotKey) setVoteError('Non è stato possibile inviare il voto. Riprova.');
+        } finally {
+            sendingRef.current = false;
+            setSending(false);
+        }
     };
 
     // ==============================================================
@@ -372,7 +384,7 @@ export default function QuizPageContent() {
         if (idx === -1) return null;
 
         const medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : ''));
-        const points = contestPointsPerVote[idx] ?? 0;
+        const points = config?.pointsPerVote[idx] ?? 0;
 
         return `${medal} ${idx + 1}º (${points} pt)`.trim();
     };
@@ -389,22 +401,35 @@ export default function QuizPageContent() {
     // =======================
     if (contestState) {
         const toggleSelect = (candidate: string) => {
-            if (submitted) return;
+            if (!ballotReady || submitted || !candidates?.includes(candidate) || !config) return;
             setSelectedVotes((prev) =>
                 prev.includes(candidate)
                     ? prev.filter((c) => c !== candidate)
-                    : prev.length < contestMaxVotes
+                    : prev.length < config.maxVotes
                         ? [...prev, candidate]
                         : prev,
             );
         };
 
         return (
-            <main className="max-w-xl mx-auto mt-10 p-6 pb-28 bg-white shadow-md rounded-lg">
+            <main className="forest-card max-w-xl mx-4 sm:mx-auto mt-6 sm:mt-10 p-6 pb-28 bg-white shadow-md rounded-lg">
                 <h1 className="text-2xl font-bold text-center mb-4">
-                    <img src="/images/it-flag.svg" alt="Italia" className="inline-block h-5 w-auto align-middle mr-1" />
-                    {contestState.category} CONTEST
+                    🍄 {config?.title ?? 'Votazione non disponibile'} 🍄
                 </h1>
+                {config && <p className="text-center text-gray-600 mb-4">{config.description}</p>}
+                {!config ? (
+                    <p role="status" className="text-center mb-4">Questa votazione non è disponibile per questa festa.</p>
+                ) : !identityReady ? (
+                    <p role="status" className="text-center mb-4">Verifica del profilo in corso…</p>
+                ) : identity?.error ? (
+                    <p role="alert" className="text-center mb-4">Non è stato possibile verificare il profilo. Ricarica la pagina per riprovare.</p>
+                ) : !candidates ? (
+                    <p role="status" className="text-center mb-4">Il nome del tuo profilo non è tra i partecipanti a questa votazione.</p>
+                ) : voteCheck?.key !== ballotKey ? (
+                    <p role="status" className="text-center mb-4">Verifica dei voti in corso…</p>
+                ) : voteCheck.error ? (
+                    <p role="alert" className="text-center mb-4">Non è stato possibile verificare i tuoi voti. Ricarica la pagina per riprovare.</p>
+                ) : null}
 
                 {alreadyVoted && (
                     <div className="mb-4 p-3 rounded-md bg-green-100 text-green-800 text-center font-semibold">
@@ -412,15 +437,14 @@ export default function QuizPageContent() {
                     </div>
                 )}
 
-                {!submitted && !alreadyVoted && (
+                {ballotReady && !submitted && !alreadyVoted && config && (
                     <p className="text-center text-sm text-gray-600 mb-3">
-                        Selezionati: {selectedVotes.length}/{contestMaxVotes}
+                        Selezionati: {selectedVotes.length}/{config.maxVotes}. L’ordine determina i punti; tocca un nome per rimuoverlo.
                     </p>
                 )}
 
                 <ul className="space-y-3">
-                    {contestCandidates
-                        .filter((candidate) => (candidate ?? '').toLowerCase() !== (userContestName ?? '').toLowerCase())
+                    {ballotReady && candidates
                         .map((candidate) => {
                             const isSelected = selectedVotes.includes(candidate);
                             const posLabel = getPositionLabel(candidate);
@@ -429,7 +453,8 @@ export default function QuizPageContent() {
                                 <li key={candidate}>
                                     <button
                                         onClick={() => toggleSelect(candidate)}
-                                        disabled={submitted}
+                                        disabled={submitted || sending}
+                                        aria-pressed={isSelected}
                                         className={`w-full px-4 py-3 rounded-lg border flex justify-between items-center ${
                                             isSelected
                                                 ? 'bg-green-500 text-white border-green-500'
@@ -450,7 +475,7 @@ export default function QuizPageContent() {
 
                 {/* Suggerimento "scorri per altre opzioni": visibile finché l'utente non
                     raggiunge il fondo della lista, per far capire che ci sono altri candidati. */}
-                {showScrollHint && !submitted && (
+                {showScrollHint && ballotReady && !submitted && (
                     <div className="fixed bottom-20 left-0 right-0 z-30 flex justify-center pointer-events-none">
                         <span className="bg-black/70 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow-md animate-bounce">
                             ▼ Scorri per altre opzioni
@@ -465,14 +490,15 @@ export default function QuizPageContent() {
                     style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
                 >
                     <div className="max-w-xl mx-auto px-6 py-3 text-center">
+                        {voteError && <p role="alert" className="text-red-700 mb-2">{voteError}</p>}
                         <button
                             onClick={handleContestVote}
-                            disabled={submitted || selectedVotes.length < contestMaxVotes}
+                            disabled={!canSubmit}
                             className="w-full sm:w-auto bg-[var(--color-primary)] text-white px-6 py-3 rounded-md font-semibold disabled:bg-gray-400"
                         >
-                            {submitted
+                            {sending ? 'Invio in corso…' : submitted
                                 ? 'Voto registrato'
-                                : `Invia voto (${selectedVotes.length}/${contestMaxVotes})`}
+                                : config ? `Invia voto (${selectedVotes.length}/${config.maxVotes})` : 'Invia voto'}
                         </button>
                     </div>
                 </div>
@@ -485,7 +511,7 @@ export default function QuizPageContent() {
     // =======================
     if (quizState && currentQuestion) {
         return (
-            <main className="max-w-xl mx-auto mt-10 p-6 bg-white shadow-md rounded-lg">
+            <main className="forest-card max-w-xl mx-4 sm:mx-auto mt-6 sm:mt-10 p-6 bg-white shadow-md rounded-lg">
                 <div className="flex justify-between mb-4">
                     <span>
                         Domanda {quizState.current_question + 1} / {questions.length}
@@ -502,18 +528,17 @@ export default function QuizPageContent() {
     }
 
     // =======================
-    // Benvenuto Regioni Italiane
+    // Benvenuto
     // =======================
     return (
-        <main className="flex flex-col items-center justify-center min-h-screen text-center px-4 sm:px-6">
+        <main className="forest-welcome flex flex-col items-center justify-center text-center px-4 sm:px-6">
             <div className="max-w-md w-full">
+                <p className="forest-eyebrow">✨ Una festa incantata ✨</p>
                 <h1 className="text-2xl sm:text-4xl font-bold mb-4 text-white break-words flex items-center justify-center gap-3">
-                    <img src="/images/it-flag.svg" alt="Italia" className="inline-block h-7 sm:h-9 w-auto" />
-                    Regioni Italiane
-                    <img src="/images/it-flag.svg" alt="Italia" className="inline-block h-7 sm:h-9 w-auto" />
+                    🌳 Party Fantabosco 🍄
                 </h1>
                 <p className="text-lg sm:text-2xl font-semibold text-[var(--color-secondary)] mb-2">
-                    🍝 Un viaggio tra le eccellenze d'Italia, regione per regione! 🍝
+                    Benvenuti nel bosco delle meraviglie!
                 </p>
                 <p className="text-base sm:text-lg text-gray-300">
                     Nessun quiz o contest attivo al momento.
