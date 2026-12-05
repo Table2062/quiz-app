@@ -75,18 +75,8 @@
       "question": "Abbina ogni nome alla creatura giusta.",
       "options": [
         {
-          "left": "Abù Zazà",
-          "rightOptions": [
-            "Genio",
-            "Orco",
-            "Folletto",
-            "Fata"
-          ]
-        },
-        {
           "left": "Rubio",
           "rightOptions": [
-            "Genio",
             "Orco",
             "Folletto",
             "Fata"
@@ -95,7 +85,6 @@
         {
           "left": "Milo Cotogno",
           "rightOptions": [
-            "Genio",
             "Orco",
             "Folletto",
             "Fata"
@@ -104,7 +93,6 @@
         {
           "left": "Lina",
           "rightOptions": [
-            "Genio",
             "Orco",
             "Folletto",
             "Fata"
@@ -112,10 +100,6 @@
         }
       ],
       "correctAnswers": [
-        {
-          "left": "Abù Zazà",
-          "right": "Genio"
-        },
         {
           "left": "Rubio",
           "right": "Orco"
@@ -129,7 +113,7 @@
           "right": "Fata"
         }
       ],
-      "answerDescription": "RaiPlay identifica Genio Abù Zazà e, in un'altra storia, Orco Rubio, Milo come Folletto e Fata Lina come fatina. Fonti: https://www.raiplay.it/video/2012/07/I-tre-desideri-22338865-e9e7-4473-ae85-dfec3dccc6c4.html ; https://www.raiplay.it/video/2012/07/La-visita-di-Orchidea-55b35dae-7363-405a-8f3b-7e1b230a4833.html",
+      "answerDescription": "RaiPlay identifica Orco Rubio, Milo come Folletto e Fata Lina come fatina. Fonte: https://www.raiplay.it/video/2012/07/La-visita-di-Orchidea-55b35dae-7363-405a-8f3b-7e1b230a4833.html",
       "timeLimit": 60,
       "points": 15,
       "speedBonus": {
@@ -233,21 +217,11 @@
       "question": "Abbina ogni fiaba al dettaglio che la rende inconfondibile.",
       "options": [
         {
-          "left": "Cenerentola",
-          "rightOptions": [
-            "Mela avvelenata",
-            "Naso che cresce quando mente",
-            "Treccia lunghissima",
-            "Scarpetta di cristallo"
-          ]
-        },
-        {
           "left": "Biancaneve",
           "rightOptions": [
             "Mela avvelenata",
             "Naso che cresce quando mente",
-            "Treccia lunghissima",
-            "Scarpetta di cristallo"
+            "Treccia lunghissima"
           ]
         },
         {
@@ -255,8 +229,7 @@
           "rightOptions": [
             "Mela avvelenata",
             "Naso che cresce quando mente",
-            "Treccia lunghissima",
-            "Scarpetta di cristallo"
+            "Treccia lunghissima"
           ]
         },
         {
@@ -264,16 +237,11 @@
           "rightOptions": [
             "Mela avvelenata",
             "Naso che cresce quando mente",
-            "Treccia lunghissima",
-            "Scarpetta di cristallo"
+            "Treccia lunghissima"
           ]
         }
       ],
       "correctAnswers": [
-        {
-          "left": "Cenerentola",
-          "right": "Scarpetta di cristallo"
-        },
         {
           "left": "Biancaneve",
           "right": "Mela avvelenata"
@@ -287,7 +255,7 @@
           "right": "Treccia lunghissima"
         }
       ],
-      "answerDescription": "Le fiabe associano Cenerentola alla scarpetta di cristallo, Biancaneve alla mela avvelenata, Pinocchio al naso che cresce quando mente, e Raperonzolo alla lunga treccia. Fonti: https://en.wikisource.org/wiki/Fairy_tales_(1)/Cinderilla,_or,_The_Little_Glass_Slipper ; https://fairytalez.com/little-snow-white/ ; https://www.britannica.com/topic/Pinocchio ; https://en.wikisource.org/wiki/Grimm%27s_Household_Tales,_Volume_1/Rapunzel",
+      "answerDescription": "Le fiabe associano Biancaneve alla mela avvelenata, Pinocchio al naso che cresce quando mente e Raperonzolo alla lunga treccia. Fonti: https://fairytalez.com/little-snow-white/ ; https://www.britannica.com/topic/Pinocchio ; https://en.wikisource.org/wiki/Grimm%27s_Household_Tales,_Volume_1/Rapunzel",
       "timeLimit": 60,
       "points": 15,
       "speedBonus": {
@@ -396,17 +364,7 @@
           "rightOptions": [
             "2011",
             "1999",
-            "2015",
-            "2004"
-          ]
-        },
-        {
-          "left": "Tonio parte e Milo lo sostituisce.",
-          "rightOptions": [
-            "2011",
-            "1999",
-            "2015",
-            "2004"
+            "2015"
           ]
         },
         {
@@ -414,8 +372,7 @@
           "rightOptions": [
             "2011",
             "1999",
-            "2015",
-            "2004"
+            "2015"
           ]
         },
         {
@@ -423,8 +380,7 @@
           "rightOptions": [
             "2011",
             "1999",
-            "2015",
-            "2004"
+            "2015"
           ]
         }
       ],
@@ -432,10 +388,6 @@
         {
           "left": "La serie debutta su Rai 3.",
           "right": "1999"
-        },
-        {
-          "left": "Tonio parte e Milo lo sostituisce.",
-          "right": "2004"
         },
         {
           "left": "La Melevisione passa a Rai Yoyo.",
@@ -446,7 +398,7 @@
           "right": "2015"
         }
       ],
-      "answerDescription": "La Melevisione debutta su Rai 3 nel 1999; Tonio Cartonio lascia il posto a Milo nel 2004; dal 2011 il programma passa a Rai Yoyo; l’ultima puntata va in onda nel 2015. Fonti: https://www.rainews.it/tgr/piemonte/video/2024/12/25-anni-di-fantabosco-un-anniversario-che-infiamma-i-fan-della-melevisione-fee8f57f-0c29-4c94-a19b-3740caab06b2.html ; https://www.unshow.it/la-melevisione-storia",
+      "answerDescription": "La Melevisione debutta su Rai 3 nel 1999; dal 2011 passa a Rai Yoyo; l’ultima puntata va in onda nel 2015. Fonti: https://www.rainews.it/tgr/piemonte/video/2024/12/25-anni-di-fantabosco-un-anniversario-che-infiamma-i-fan-della-melevisione-fee8f57f-0c29-4c94-a19b-3740caab06b2.html ; https://www.unshow.it/la-melevisione-storia",
       "timeLimit": 60,
       "points": 15,
       "speedBonus": {

@@ -44,18 +44,8 @@
       "question": "Abbina ogni nome alla creatura giusta.",
       "options": [
         {
-          "left": "Abù Zazà",
-          "rightOptions": [
-            "Genio",
-            "Orco",
-            "Folletto",
-            "Fata"
-          ]
-        },
-        {
           "left": "Rubio",
           "rightOptions": [
-            "Genio",
             "Orco",
             "Folletto",
             "Fata"
@@ -64,7 +54,6 @@
         {
           "left": "Milo Cotogno",
           "rightOptions": [
-            "Genio",
             "Orco",
             "Folletto",
             "Fata"
@@ -73,7 +62,6 @@
         {
           "left": "Lina",
           "rightOptions": [
-            "Genio",
             "Orco",
             "Folletto",
             "Fata"
@@ -137,21 +125,11 @@
       "question": "Abbina ogni fiaba al dettaglio che la rende inconfondibile.",
       "options": [
         {
-          "left": "Cenerentola",
-          "rightOptions": [
-            "Mela avvelenata",
-            "Naso che cresce quando mente",
-            "Treccia lunghissima",
-            "Scarpetta di cristallo"
-          ]
-        },
-        {
           "left": "Biancaneve",
           "rightOptions": [
             "Mela avvelenata",
             "Naso che cresce quando mente",
-            "Treccia lunghissima",
-            "Scarpetta di cristallo"
+            "Treccia lunghissima"
           ]
         },
         {
@@ -159,8 +137,7 @@
           "rightOptions": [
             "Mela avvelenata",
             "Naso che cresce quando mente",
-            "Treccia lunghissima",
-            "Scarpetta di cristallo"
+            "Treccia lunghissima"
           ]
         },
         {
@@ -168,8 +145,7 @@
           "rightOptions": [
             "Mela avvelenata",
             "Naso che cresce quando mente",
-            "Treccia lunghissima",
-            "Scarpetta di cristallo"
+            "Treccia lunghissima"
           ]
         }
       ],
@@ -234,17 +210,7 @@
           "rightOptions": [
             "2011",
             "1999",
-            "2015",
-            "2004"
-          ]
-        },
-        {
-          "left": "Tonio parte e Milo lo sostituisce.",
-          "rightOptions": [
-            "2011",
-            "1999",
-            "2015",
-            "2004"
+            "2015"
           ]
         },
         {
@@ -252,8 +218,7 @@
           "rightOptions": [
             "2011",
             "1999",
-            "2015",
-            "2004"
+            "2015"
           ]
         },
         {
@@ -261,8 +226,7 @@
           "rightOptions": [
             "2011",
             "1999",
-            "2015",
-            "2004"
+            "2015"
           ]
         }
       ],
