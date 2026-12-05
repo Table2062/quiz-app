@@ -44,26 +44,26 @@
       "question": "Abbina ogni nome alla creatura giusta.",
       "options": [
         {
-          "left": "Rubio",
+          "left": "Abù Zazà",
           "rightOptions": [
+            "Genio",
             "Orco",
-            "Folletto",
             "Fata"
           ]
         },
         {
-          "left": "Milo Cotogno",
+          "left": "Rubio",
           "rightOptions": [
+            "Genio",
             "Orco",
-            "Folletto",
             "Fata"
           ]
         },
         {
           "left": "Lina",
           "rightOptions": [
+            "Genio",
             "Orco",
-            "Folletto",
             "Fata"
           ]
         }
@@ -125,27 +125,27 @@
       "question": "Abbina ogni fiaba al dettaglio che la rende inconfondibile.",
       "options": [
         {
-          "left": "Biancaneve",
+          "left": "Cenerentola",
           "rightOptions": [
             "Mela avvelenata",
-            "Naso che cresce quando mente",
-            "Treccia lunghissima"
+            "Treccia lunghissima",
+            "Scarpetta di cristallo"
           ]
         },
         {
-          "left": "Pinocchio",
+          "left": "Biancaneve",
           "rightOptions": [
             "Mela avvelenata",
-            "Naso che cresce quando mente",
-            "Treccia lunghissima"
+            "Treccia lunghissima",
+            "Scarpetta di cristallo"
           ]
         },
         {
           "left": "Raperonzolo",
           "rightOptions": [
             "Mela avvelenata",
-            "Naso che cresce quando mente",
-            "Treccia lunghissima"
+            "Treccia lunghissima",
+            "Scarpetta di cristallo"
           ]
         }
       ],

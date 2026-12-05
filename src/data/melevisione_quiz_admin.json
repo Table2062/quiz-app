@@ -75,45 +75,45 @@
       "question": "Abbina ogni nome alla creatura giusta.",
       "options": [
         {
-          "left": "Rubio",
+          "left": "Abù Zazà",
           "rightOptions": [
+            "Genio",
             "Orco",
-            "Folletto",
             "Fata"
           ]
         },
         {
-          "left": "Milo Cotogno",
+          "left": "Rubio",
           "rightOptions": [
+            "Genio",
             "Orco",
-            "Folletto",
             "Fata"
           ]
         },
         {
           "left": "Lina",
           "rightOptions": [
+            "Genio",
             "Orco",
-            "Folletto",
             "Fata"
           ]
         }
       ],
       "correctAnswers": [
         {
-          "left": "Rubio",
-          "right": "Orco"
+          "left": "Abù Zazà",
+          "right": "Genio"
         },
         {
-          "left": "Milo Cotogno",
-          "right": "Folletto"
+          "left": "Rubio",
+          "right": "Orco"
         },
         {
           "left": "Lina",
           "right": "Fata"
         }
       ],
-      "answerDescription": "RaiPlay identifica Orco Rubio, Milo come Folletto e Fata Lina come fatina. Fonte: https://www.raiplay.it/video/2012/07/La-visita-di-Orchidea-55b35dae-7363-405a-8f3b-7e1b230a4833.html",
+      "answerDescription": "RaiPlay identifica Genio Abù Zazà, Orco Rubio e Fata Lina come fatina. Fonti: https://www.raiplay.it/video/2012/07/I-tre-desideri-22338865-e9e7-4473-ae85-dfec3dccc6c4.html ; https://www.raiplay.it/video/2012/07/La-visita-di-Orchidea-55b35dae-7363-405a-8f3b-7e1b230a4833.html",
       "timeLimit": 60,
       "points": 15,
       "speedBonus": {
@@ -217,45 +217,45 @@
       "question": "Abbina ogni fiaba al dettaglio che la rende inconfondibile.",
       "options": [
         {
-          "left": "Biancaneve",
+          "left": "Cenerentola",
           "rightOptions": [
             "Mela avvelenata",
-            "Naso che cresce quando mente",
-            "Treccia lunghissima"
+            "Treccia lunghissima",
+            "Scarpetta di cristallo"
           ]
         },
         {
-          "left": "Pinocchio",
+          "left": "Biancaneve",
           "rightOptions": [
             "Mela avvelenata",
-            "Naso che cresce quando mente",
-            "Treccia lunghissima"
+            "Treccia lunghissima",
+            "Scarpetta di cristallo"
           ]
         },
         {
           "left": "Raperonzolo",
           "rightOptions": [
             "Mela avvelenata",
-            "Naso che cresce quando mente",
-            "Treccia lunghissima"
+            "Treccia lunghissima",
+            "Scarpetta di cristallo"
           ]
         }
       ],
       "correctAnswers": [
         {
-          "left": "Biancaneve",
-          "right": "Mela avvelenata"
+          "left": "Cenerentola",
+          "right": "Scarpetta di cristallo"
         },
         {
-          "left": "Pinocchio",
-          "right": "Naso che cresce quando mente"
+          "left": "Biancaneve",
+          "right": "Mela avvelenata"
         },
         {
           "left": "Raperonzolo",
           "right": "Treccia lunghissima"
         }
       ],
-      "answerDescription": "Le fiabe associano Biancaneve alla mela avvelenata, Pinocchio al naso che cresce quando mente e Raperonzolo alla lunga treccia. Fonti: https://fairytalez.com/little-snow-white/ ; https://www.britannica.com/topic/Pinocchio ; https://en.wikisource.org/wiki/Grimm%27s_Household_Tales,_Volume_1/Rapunzel",
+      "answerDescription": "Le fiabe associano Cenerentola alla scarpetta di cristallo, Biancaneve alla mela avvelenata e Raperonzolo alla lunga treccia. Fonti: https://en.wikisource.org/wiki/Fairy_tales_(1)/Cinderilla,_or,_The_Little_Glass_Slipper ; https://fairytalez.com/little-snow-white/ ; https://en.wikisource.org/wiki/Grimm%27s_Household_Tales,_Volume_1/Rapunzel",
       "timeLimit": 60,
       "points": 15,
       "speedBonus": {
