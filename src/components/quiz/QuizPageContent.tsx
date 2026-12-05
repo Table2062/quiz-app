@@ -538,13 +538,42 @@ export default function QuizPageContent() {
     // =======================
     return (
         <main className="forest-welcome flex flex-col items-center justify-center text-center px-4 sm:px-6">
+            <span className="forest-decor" aria-hidden="true">
+                <span>
+                    <svg viewBox="0 0 40 40">
+                        <path d="M17 18C7 3 2 12 14 23M23 18C33 3 38 12 26 23" fill="#efb6d6" stroke="#fff1d2" strokeWidth="1.5" />
+                        <circle cx="20" cy="12" r="3" fill="#ffe1ad" />
+                        <path d="M20 15L14 29H26Z" fill="#f3c866" />
+                        <path d="M17 29L15 34M23 29L25 34" stroke="#ffe1ad" strokeWidth="2" strokeLinecap="round" />
+                    </svg>
+                </span>
+                <span>
+                    <svg viewBox="0 0 40 40">
+                        <path d="M20 11C15 5 5 9 6 20C7 29 13 35 20 32C27 35 33 29 34 20C35 9 25 5 20 11Z" fill="#e87b80" />
+                        <path d="M20 11C20 7 22 4 25 3" fill="none" stroke="#765638" strokeWidth="2" strokeLinecap="round" />
+                        <path d="M21 7C22 3 27 3 29 4C28 8 24 9 21 7Z" fill="#a3d08b" />
+                    </svg>
+                </span>
+                <span>
+                    <svg viewBox="0 0 40 40">
+                        <path d="M20 11C15 5 5 9 6 20C7 29 13 35 20 32C27 35 33 29 34 20C35 9 25 5 20 11Z" fill="#b5d77f" />
+                        <path d="M20 11C20 7 22 4 25 3" fill="none" stroke="#765638" strokeWidth="2" strokeLinecap="round" />
+                        <path d="M21 7C22 3 27 3 29 4C28 8 24 9 21 7Z" fill="#80b984" />
+                    </svg>
+                </span>
+                <span>
+                    <svg viewBox="0 0 40 40">
+                        <path d="M20 3C21 13 27 19 37 20C27 21 21 27 20 37C19 27 13 21 3 20C13 19 19 13 20 3Z" fill="#ffe4a0" />
+                    </svg>
+                </span>
+            </span>
             <div className="max-w-md w-full">
                 <p className="forest-eyebrow">✨ Una festa incantata ✨</p>
                 <h1 className="text-2xl sm:text-4xl font-bold mb-4 text-white break-words flex items-center justify-center gap-3">
                     🌳 Party Fantabosco 🍄
                 </h1>
                 <p className="text-lg sm:text-2xl font-semibold text-[var(--color-secondary)] mb-2">
-                    Benvenuti nel bosco delle meraviglie!
+                    Amici di Città Laggiù, siete pronti a giocare?
                 </p>
                 <p className="text-base sm:text-lg text-gray-300">
                     Nessun quiz o contest attivo al momento.
