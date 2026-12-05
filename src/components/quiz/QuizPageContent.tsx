@@ -443,6 +443,12 @@ export default function QuizPageContent() {
                     </p>
                 )}
 
+                {ballotReady && contestState.category === 'FANTABOSCO_DOLCE' && (
+                    <p className="font-semibold mb-3">Il dolce di:</p>
+                )}
+                {ballotReady && contestState.category === 'FANTABOSCO_BEVANDA' && (
+                    <p className="font-semibold mb-3">La bevanda di:</p>
+                )}
                 <ul className="space-y-3">
                     {ballotReady && candidates
                         .map((candidate) => {
