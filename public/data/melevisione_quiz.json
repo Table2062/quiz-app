@@ -1,0 +1,389 @@
+{
+  "name": "Melevisione Quiz",
+  "title": "La Melevisione – Quiz e curiosità",
+  "questions": [
+    {
+      "id": "melevisione-q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Qual è il bosco incantato dove si incontrano Tonio, Milo e gli altri personaggi della Melevisione?",
+      "options": [
+        "Fantabosco",
+        "Bosco dei Cento Acri",
+        "Villaggio dei Puffi",
+        "Isola che non c'è"
+      ],
+      "timeLimit": 25
+    },
+    {
+      "id": "melevisione-q2",
+      "type": "MULTIPLE_SELECT",
+      "question": "Quali di questi personaggi fanno davvero parte della Melevisione? (Seleziona tutte le risposte corrette)",
+      "options": [
+        "Lupo Lucio",
+        "Strega Salamandra",
+        "Lupo Alberto",
+        "Strega Amelia"
+      ],
+      "timeLimit": 50
+    },
+    {
+      "id": "melevisione-q4",
+      "type": "ORDERING",
+      "question": "Riordina la catena di eventi che fa arrivare il lupo prima di Cappuccetto Rosso, nella versione dei Grimm.",
+      "options": [
+        "Il cacciatore libera Cappuccetto e la nonna dalla pancia del lupo.",
+        "La mamma manda Cappuccetto dalla nonna con focaccia e vino.",
+        "Il lupo invita Cappuccetto a raccogliere fiori, poi corre dalla nonna.",
+        "Il lupo inghiotte la nonna e si mette nel suo letto."
+      ],
+      "timeLimit": 60
+    },
+    {
+      "id": "melevisione-q3",
+      "type": "MATCHING",
+      "question": "Abbina ogni nome alla creatura giusta.",
+      "options": [
+        {
+          "left": "Abù Zazà",
+          "rightOptions": [
+            "Genio",
+            "Orco",
+            "Fata"
+          ]
+        },
+        {
+          "left": "Rubio",
+          "rightOptions": [
+            "Genio",
+            "Orco",
+            "Fata"
+          ]
+        },
+        {
+          "left": "Lina",
+          "rightOptions": [
+            "Genio",
+            "Orco",
+            "Fata"
+          ]
+        }
+      ],
+      "timeLimit": 60
+    },
+    {
+      "id": "melevisione-q8",
+      "type": "AUDIO_MULTIPLE_CHOICE",
+      "question": "Riconosci la sigla: a quale programma appartiene?",
+      "audioPath": "/audio/melevisione_audio_1.mp3",
+      "options": [
+        "L'Albero Azzurro",
+        "Pimpa",
+        "La Melevisione",
+        "Art Attack"
+      ],
+      "timeLimit": 24
+    },
+    {
+      "id": "melevisione-q5",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Chi è il re del Fantabosco?",
+      "options": [
+        "Re Quercia",
+        "Re Tritone",
+        "Re Julien",
+        "Re Artù"
+      ],
+      "timeLimit": 25
+    },
+    {
+      "id": "melevisione-q10",
+      "type": "MULTIPLE_SELECT",
+      "question": "Quali di questi reali fanno parte del Fantabosco? (Seleziona tutte le risposte corrette)",
+      "options": [
+        "Principessa Odessa",
+        "Principe Giglio",
+        "Principessa Peach",
+        "Re Quercia"
+      ],
+      "timeLimit": 50
+    },
+    {
+      "id": "melevisione-q13",
+      "type": "ORDERING",
+      "question": "Riordina le tappe della fiaba I 3 porcellini.",
+      "options": [
+        "Un porcellino costruisce con i rami; il lupo abbatte la casa e lo divora.",
+        "Un porcellino costruisce una casa di mattoni, che resiste al lupo.",
+        "Il lupo abbatte la casa di paglia e divora il porcellino.",
+        "Un porcellino costruisce una casa di paglia."
+      ],
+      "timeLimit": 60
+    },
+    {
+      "id": "melevisione-q14",
+      "type": "MATCHING",
+      "question": "Abbina ogni fiaba al dettaglio che la rende inconfondibile.",
+      "options": [
+        {
+          "left": "Cenerentola",
+          "rightOptions": [
+            "Mela avvelenata",
+            "Treccia lunghissima",
+            "Scarpetta di cristallo"
+          ]
+        },
+        {
+          "left": "Biancaneve",
+          "rightOptions": [
+            "Mela avvelenata",
+            "Treccia lunghissima",
+            "Scarpetta di cristallo"
+          ]
+        },
+        {
+          "left": "Raperonzolo",
+          "rightOptions": [
+            "Mela avvelenata",
+            "Treccia lunghissima",
+            "Scarpetta di cristallo"
+          ]
+        }
+      ],
+      "timeLimit": 60
+    },
+    {
+      "id": "melevisione-q12",
+      "type": "AUDIO_MULTIPLE_CHOICE",
+      "question": "Indovina il titolo di questa canzone della Melevisione.",
+      "audioPath": "/audio/melevisione_audio_2.mp3",
+      "options": [
+        "Ninna nanna del Fantabosco",
+        "Inno del Regno del Fantabosco",
+        "Il mondo è mio",
+        "Con la Terra si può!"
+      ],
+      "timeLimit": 45
+    },
+    {
+      "id": "melevisione-q6",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Tonio Cartonio parte per Città Laggiù: chi arriva al Fantabosco a raccogliere il testimone?",
+      "options": [
+        "Milo Cotogno",
+        "Nina Corteccia",
+        "Lupo Lucio",
+        "Pingu"
+      ],
+      "timeLimit": 25
+    },
+    {
+      "id": "melevisione-q15",
+      "type": "MULTIPLE_SELECT",
+      "question": "Quali di questi personaggi femminili fanno parte del Fantabosco? (Seleziona tutte le risposte corrette)",
+      "options": [
+        "Strega Varana",
+        "Balia Bea",
+        "Genietta Shirin",
+        "Fata Lina"
+      ],
+      "timeLimit": 50
+    },
+    {
+      "id": "melevisione-q17",
+      "type": "ORDERING",
+      "question": "Riordina le tappe della fuga di Hansel e Gretel dalla casa della strega.",
+      "options": [
+        "Gretel spinge la strega nel forno e libera Hansel.",
+        "I fratelli arrivano a una casetta fatta di dolci.",
+        "I bambini tornano a casa portando con sé un tesoro.",
+        "La strega cattura i bambini e rinchiude Hansel."
+      ],
+      "timeLimit": 60
+    },
+    {
+      "id": "melevisione-q19",
+      "type": "MATCHING",
+      "question": "Abbina ogni tappa della Melevisione al suo anno.",
+      "options": [
+        {
+          "left": "La serie debutta su Rai 3.",
+          "rightOptions": [
+            "2011",
+            "1999",
+            "2015"
+          ]
+        },
+        {
+          "left": "La Melevisione passa a Rai Yoyo.",
+          "rightOptions": [
+            "2011",
+            "1999",
+            "2015"
+          ]
+        },
+        {
+          "left": "Va in onda l’ultima puntata.",
+          "rightOptions": [
+            "2011",
+            "1999",
+            "2015"
+          ]
+        }
+      ],
+      "timeLimit": 60
+    },
+    {
+      "id": "melevisione-q23",
+      "type": "AUDIO_MULTIPLE_CHOICE",
+      "question": "Balia Bea a chi sta cantando questa ninna nanna?",
+      "audioPath": "/audio/melevisione_audio_3.mp3",
+      "options": [
+        "Lupo Lucio",
+        "Orchessa Orchidea",
+        "Milo Cotogno",
+        "Re Quercia"
+      ],
+      "timeLimit": 40
+    },
+    {
+      "id": "melevisione-q7",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Come si chiamava la bibita speciale di Milo Cotogno?",
+      "options": [
+        "Moraviglia",
+        "Burrobirra",
+        "Polisucco",
+        "Succo di zucca"
+      ],
+      "timeLimit": 25
+    },
+    {
+      "id": "melevisione-q16",
+      "type": "MULTIPLE_SELECT",
+      "question": "Qual è la conta pignica corretta da 1 a 10?",
+      "options": [
+        "Uno, Bue, Re, Gatto, Pingue, Lei, Mette, Sotto, Dove, Ceci",
+        "Uno, Due, Tre, Quattro, Cinque, Sei, Sette, Otto, Nove, Dieci",
+        "Ceci, Dove, Sotto, Mette, Lei, Pingue, Gatto, Re, Bue, Uno",
+        "Uno, Re, Pingue, Bue, Dove, Gatto, Ceci, Lei, Sotto, Mette"
+      ],
+      "timeLimit": 50
+    },
+    {
+      "id": "melevisione-q20",
+      "type": "ORDERING",
+      "question": "Riordina le streghe che si sono succedute nell’antro del Fantabosco, dalla prima all’ultima.",
+      "options": [
+        "Strega Varana",
+        "Strega Rosarospa",
+        "Strega Salamandra"
+      ],
+      "timeLimit": 50
+    },
+    {
+      "id": "melevisione-q9",
+      "type": "MULTIPLE_CHOICE",
+      "question": "In quale rete Rai è andata in onda la prima puntata della Melevisione?",
+      "options": [
+        "Rai 1",
+        "Rai 2",
+        "Rai 3",
+        "Rai Yoyo"
+      ],
+      "timeLimit": 25
+    },
+    {
+      "id": "melevisione-q22",
+      "type": "MATCHING",
+      "question": "Abbina ogni personaggio al programma per bambini a cui è legato.",
+      "options": [
+        {
+          "left": "Tonio Cartonio",
+          "rightOptions": [
+            "Bim Bum Bam",
+            "L’Albero Azzurro",
+            "La Melevisione"
+          ]
+        },
+        {
+          "left": "Dodò",
+          "rightOptions": [
+            "Bim Bum Bam",
+            "L’Albero Azzurro",
+            "La Melevisione"
+          ]
+        },
+        {
+          "left": "Uan",
+          "rightOptions": [
+            "Bim Bum Bam",
+            "L’Albero Azzurro",
+            "La Melevisione"
+          ]
+        }
+      ],
+      "timeLimit": 60
+    },
+    {
+      "id": "melevisione-q11",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Nel programma Rai per bambini L'Albero Azzurro, come si chiama il pupazzo protagonista?",
+      "options": [
+        "Dodò",
+        "Tonio Cartonio",
+        "Pimpa",
+        "Topo Gigio"
+      ],
+      "timeLimit": 25
+    },
+    {
+      "id": "melevisione-q18",
+      "type": "MULTIPLE_SELECT",
+      "question": "Quali curiosità sulle cartalillere del Fantabosco sono vere? (Seleziona tutte le risposte corrette)",
+      "options": [
+        "Sono le prime banconote del Fantabosco.",
+        "Portano l’effigie di Re Giglio.",
+        "Vermio prova a falsificarle.",
+        "Sono le monete che raccoglie Super Mario nel Regno dei Funghi."
+      ],
+      "timeLimit": 50
+    },
+    {
+      "id": "melevisione-q25",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Di che colore è la Scivolizia?",
+      "options": [
+        "Verde",
+        "Gialla",
+        "Viola",
+        "Blu"
+      ],
+      "timeLimit": 25
+    },
+    {
+      "id": "melevisione-q21",
+      "type": "ORDERING",
+      "question": "Riordina i primi quattro mesi dell’anno secondo il calendario del Fantabosco.",
+      "options": [
+        "Profumoso",
+        "Nevaio",
+        "Nuovile",
+        "Mascheraio"
+      ],
+      "timeLimit": 60
+    },
+    {
+      "id": "melevisione-q24",
+      "type": "AUDIO_MULTIPLE_CHOICE",
+      "question": "In che occasione Tonio Cartonio fa questo discorso a chi lo guarda da casa?",
+      "audioPath": "/audio/melevisione_audio_4.mp3",
+      "options": [
+        "Nel giorno del suo addio al Fantabosco, prima di partire per Città Laggiù.",
+        "Quando Milo arriva per la prima volta al chiosco.",
+        "Durante una festa per il compleanno di Re Quercia.",
+        "Dopo una sfida con Lupo Lucio."
+      ],
+      "timeLimit": 40
+    }
+  ]
+}
