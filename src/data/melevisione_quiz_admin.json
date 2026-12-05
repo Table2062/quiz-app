@@ -62,7 +62,7 @@
         "Il cacciatore libera Cappuccetto e la nonna dalla pancia del lupo."
       ],
       "answerDescription": "Nella versione dei Grimm, la mamma invia Cappuccetto con focaccia e vino; il lupo la distrae con i fiori, raggiunge per primo la nonna e viene poi sconfitto dal cacciatore. Fonte: https://www.grimmstories.com/it/grimm_fiabe/pdf/cappucetto_rosso.pdf",
-      "timeLimit": 60,
+      "timeLimit": 45,
       "points": 15,
       "speedBonus": {
         "mode": "linear",
@@ -114,7 +114,7 @@
         }
       ],
       "answerDescription": "RaiPlay identifica Genio Abù Zazà, Orco Rubio e Fata Lina come fatina. Fonti: https://www.raiplay.it/video/2012/07/I-tre-desideri-22338865-e9e7-4473-ae85-dfec3dccc6c4.html ; https://www.raiplay.it/video/2012/07/La-visita-di-Orchidea-55b35dae-7363-405a-8f3b-7e1b230a4833.html",
-      "timeLimit": 60,
+      "timeLimit": 30,
       "points": 15,
       "speedBonus": {
         "mode": "linear",
@@ -136,7 +136,7 @@
         "La Melevisione"
       ],
       "answerDescription": "Il clip audio fornito dall'utente è stato identificato come la sigla della Melevisione. La durata misurata è 21,838 secondi; il timer è impostato a 24 secondi. Pagina ufficiale della trasmissione: https://www.raiplay.it/programmi/lamelevisione",
-      "timeLimit": 24,
+      "timeLimit": 22,
       "points": 10,
       "speedBonus": {
         "mode": "linear",
@@ -204,7 +204,7 @@
         "Un porcellino costruisce una casa di mattoni, che resiste al lupo."
       ],
       "answerDescription": "Nella versione di Joseph Jacobs, una casa di paglia viene abbattuta per prima, poi quella di rami; la casa di mattoni resiste al lupo. Fonte: https://en.wikisource.org/wiki/English_Fairy_Tales/The_Story_of_the_Three_Little_Pigs",
-      "timeLimit": 60,
+      "timeLimit": 45,
       "points": 15,
       "speedBonus": {
         "mode": "linear",
@@ -256,7 +256,7 @@
         }
       ],
       "answerDescription": "Le fiabe associano Cenerentola alla scarpetta di cristallo, Biancaneve alla mela avvelenata e Raperonzolo alla lunga treccia. Fonti: https://en.wikisource.org/wiki/Fairy_tales_(1)/Cinderilla,_or,_The_Little_Glass_Slipper ; https://fairytalez.com/little-snow-white/ ; https://en.wikisource.org/wiki/Grimm%27s_Household_Tales,_Volume_1/Rapunzel",
-      "timeLimit": 60,
+      "timeLimit": 30,
       "points": 15,
       "speedBonus": {
         "mode": "linear",
@@ -278,7 +278,7 @@
         "Inno del Regno del Fantabosco"
       ],
       "answerDescription": "RaiPlay identifica il brano come Inno del regno del Fantabosco. La durata misurata del clip fornito dall'utente è 38,374 secondi; il timer è impostato a 45 secondi. Fonte: https://www.raiplay.it/video/2015/04/Inno-del-Regno-del-Fantabosco-661edcdd-de0b-40d7-acf7-5daeaa4d1961.html",
-      "timeLimit": 45,
+      "timeLimit": 39,
       "points": 15,
       "speedBonus": {
         "mode": "linear",
@@ -347,7 +347,7 @@
         "I bambini tornano a casa portando con sé un tesoro."
       ],
       "answerDescription": "Nella fiaba dei Grimm, Hansel e Gretel arrivano alla casa di dolci, vengono catturati dalla strega, Gretel la spinge nel forno e i fratelli fuggono con i gioielli. Fonte: https://en.wikisource.org/wiki/Grimm%27s_Household_Tales,_Volume_1/H%C3%A4nsel_and_Grethel",
-      "timeLimit": 60,
+      "timeLimit": 45,
       "points": 15,
       "speedBonus": {
         "mode": "linear",
@@ -399,7 +399,7 @@
         }
       ],
       "answerDescription": "La Melevisione debutta su Rai 3 nel 1999; dal 2011 passa a Rai Yoyo; l’ultima puntata va in onda nel 2015. Fonti: https://www.rainews.it/tgr/piemonte/video/2024/12/25-anni-di-fantabosco-un-anniversario-che-infiamma-i-fan-della-melevisione-fee8f57f-0c29-4c94-a19b-3740caab06b2.html ; https://www.unshow.it/la-melevisione-storia",
-      "timeLimit": 60,
+      "timeLimit": 30,
       "points": 15,
       "speedBonus": {
         "mode": "linear",
@@ -421,7 +421,7 @@
         "Orchessa Orchidea"
       ],
       "answerDescription": "L’utente identifica la destinataria come Orchessa Orchidea. La Melevisione Wikia collega l’esecuzione solista di Balia Bea della Ninna nanna del Fantabosco all’episodio Orchidea Mangiagiganti. Fonte: https://lamelevisione.fandom.com/it/wiki/Ninna_nanna_del_Fantabosco",
-      "timeLimit": 40,
+      "timeLimit": 39,
       "points": 15,
       "speedBonus": {
         "mode": "linear",
@@ -485,7 +485,7 @@
         "Strega Varana"
       ],
       "answerDescription": "Strega Rosarospa fu la prima ad abitare nell’antro del Fantabosco; dopo di lei arrivò Strega Salamandra e successivamente Strega Varana. Fonti: https://lamelevisione.fandom.com/it/wiki/Strega_Rosarospa ; https://lamelevisione.fandom.com/it/wiki/Strega_Salamandra ; https://lamelevisione.fandom.com/it/wiki/Strega_Varana ; https://www.tognolini.online/tv/mel/mel-s027.html",
-      "timeLimit": 50,
+      "timeLimit": 45,
       "points": 15,
       "speedBonus": {
         "mode": "linear",
@@ -558,7 +558,7 @@
         }
       ],
       "answerDescription": "RaiPlay documenta Tonio Cartonio ne La Melevisione e Dodò ne L’Albero Azzurro; TGcom24 identifica Uan come mascotte di Bim Bum Bam. Fonti: https://www.raiplay.it/video/2012/07/Un-folletto-partira-9ac4d6da-38bf-4231-b04b-bfe84f011534.html ; https://www.raiplay.it/raiplay/programmi/lalberoazzurro/ ; https://www.tgcom24.mediaset.it/televisione/uan-pupazzo-amato-bim-bum-bam_101099904-202502k.shtml",
-      "timeLimit": 60,
+      "timeLimit": 30,
       "points": 15,
       "speedBonus": {
         "mode": "linear",
@@ -647,7 +647,7 @@
         "Nuovile"
       ],
       "answerDescription": "Nel calendario del Fantabosco, gennaio è Nevaio, febbraio Mascheraio, marzo Profumoso e aprile Nuovile. Fonte: https://lamelevisione.fandom.com/it/wiki/Lista_dei_nomi_e_delle_misure_del_tempo",
-      "timeLimit": 60,
+      "timeLimit": 45,
       "points": 15,
       "speedBonus": {
         "mode": "linear",
@@ -669,7 +669,7 @@
         "Nel giorno del suo addio al Fantabosco, prima di partire per Città Laggiù."
       ],
       "answerDescription": "RaiPlay descrive L’impresa di Tonio come il giorno della sua partenza; Un folletto partirà racconta che il folletto deve partire per Città Laggiù. Fonti: https://www.raiplay.it/video/2012/07/Limpresa-di-Tonio-274f3b65-e53e-481a-951e-b2752bb7ffb3.html ; https://www.raiplay.it/video/2012/07/Un-folletto-partira-9ac4d6da-38bf-4231-b04b-bfe84f011534.html",
-      "timeLimit": 40,
+      "timeLimit": 39,
       "points": 15,
       "speedBonus": {
         "mode": "linear",
