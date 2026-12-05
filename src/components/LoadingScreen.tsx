@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 export default function LoadingScreen({ message = 'Caricamento in corso...' }: { message?: string }) {
     return (
         <motion.div
-            className="flex flex-col items-center justify-center h-screen bg-gradient-to-b from-[#0b2e1c] via-[#10131a] to-[#3a0f14]"
+            className="forest-loading flex flex-col items-center justify-center min-h-screen"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -27,8 +27,8 @@ export default function LoadingScreen({ message = 'Caricamento in corso...' }: {
                     animate={{ scale: [1, 1.05, 1] }}
                     transition={{ repeat: Infinity, duration: 2 }}
                 >
-                    <img src="/images/it-flag.svg" alt="Italia" className="inline-block h-7 w-auto" />
-                    Regioni Italiane
+                    <span aria-hidden="true">🍄</span>
+                    QuizApp
                 </motion.h1>
 
                 <motion.p

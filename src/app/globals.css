@@ -1,50 +1,102 @@
 @import "tailwindcss";
 
 :root {
-    /* Tema "Regioni Italiane": tricolore verde, bianco, rosso */
-    --color-primary: #009246;
-    --color-primary-hover: #00753a;
-    --color-secondary: #ce2b37;
-    --color-secondary-hover: #a4202a;
-    --color-bg: #0b2e1c;
-    --color-text: #1f2937;
-    --color-border: #e5e7eb;
-    --color-placeholder: #6b7280;
-    --color-error: #dc2626;
-    --color-white: #ffffff;
+    --color-primary: #216842;
+    --color-primary-hover: #174e33;
+    --color-secondary: #8b3c70;
+    --color-secondary-hover: #6f2b58;
+    --color-bg: #173c32;
+    --color-text: #263d31;
+    --color-border: #b9d1b4;
+    --color-placeholder: #66776c;
+    --color-error: #ac344e;
+    --color-white: #fffdf5;
 }
 
 body {
-    background-color: var(--color-bg);
-    background-image:
-        radial-gradient(circle at 15% 20%, rgba(206, 43, 55, 0.25) 0%, transparent 35%),
-        radial-gradient(circle at 85% 10%, rgba(0, 146, 70, 0.35) 0%, transparent 45%),
-        radial-gradient(circle at 50% 90%, rgba(0, 146, 70, 0.25) 0%, transparent 50%),
-        linear-gradient(160deg, #0b2e1c 0%, #10131a 55%, #3a0f14 100%);
-    background-attachment: fixed;
-    color: var(--color-text);
-    font-family: 'Inter', sans-serif;
     margin: 0;
-    padding: 0;
     min-height: 100vh;
+    color: var(--color-text);
+    font-family: system-ui, sans-serif;
+    background:
+        radial-gradient(ellipse at 10% 12%, #f1c96a55, transparent 35%),
+        radial-gradient(ellipse at 88% 18%, #e995b84a, transparent 38%),
+        radial-gradient(ellipse at 48% 95%, #8bbd6855, transparent 48%),
+        linear-gradient(145deg, #173c32 0%, #356c52 40%, #345748 68%, #493b59 100%);
+    background-attachment: fixed;
 }
 
-input, button {
-    font-family: inherit;
+input, button, select { font-family: inherit; }
+button { transition: background-color .2s ease, transform .15s ease; }
+button:not(:disabled):hover { transform: translateY(-1px); }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid #e6a849; outline-offset: 3px; }
+
+.forest-header {
+    background: rgba(255, 253, 245, .96);
+    border-bottom: 3px solid #e3b960;
+    box-shadow: 0 4px 18px #122c2766;
 }
 
-button {
-    transition: background-color 0.3s ease, transform 0.1s ease;
+.forest-welcome {
+    min-height: calc(100vh - 65px);
+    position: relative;
+    overflow: hidden;
 }
-
-button:hover {
-    transform: translateY(-1px);
+.forest-welcome > div {
+    position: relative;
+    z-index: 1;
+    padding: 2.5rem 1.5rem;
+    border: 1px solid #f5d99288;
+    border-radius: 2rem;
+    background: #193b30d9;
+    box-shadow: 0 18px 50px #122b2666;
 }
+.forest-decor {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.forest-decor span {
+    position: absolute;
+    width: clamp(1.75rem, 3vw, 2.5rem);
+    opacity: .7;
+    filter: drop-shadow(0 0 8px #f4cf8399);
+    animation: forest-float 8s ease-in-out infinite;
+}
+.forest-decor svg { display: block; width: 100%; height: auto; }
+.forest-decor span:nth-child(1) { top: 16%; left: 10%; }
+.forest-decor span:nth-child(2) { top: 24%; right: 12%; animation-delay: -3s; }
+.forest-decor span:nth-child(3) { bottom: 18%; left: 14%; animation-delay: -5s; }
+.forest-decor span:nth-child(4) { bottom: 14%; right: 10%; animation-delay: -2s; }
+@keyframes forest-float {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-12px) rotate(5deg); }
+}
+.forest-welcome .forest-eyebrow {
+    color: #ffe294;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-size: .75rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+.forest-welcome p.text-\[var\(--color-secondary\)\] { color: #ffd285; }
+.forest-card {
+    border: 2px solid #edca80;
+    border-radius: 1.5rem;
+    box-shadow: 0 18px 50px #102e2780;
+}
+.forest-loading { color: #fffdf5; }
+.forest-loading h1 { color: #ffda84; text-align: center; }
+.forest-loading > div { padding: 1rem; }
 
 @keyframes bounce-dot {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-3px); }
 }
-.animate-bounce {
-    animation: bounce-dot 0.6s infinite ease-in-out;
+.animate-bounce { animation: bounce-dot .6s infinite ease-in-out; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .forest-decor span { animation: none; }
 }

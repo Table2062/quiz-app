@@ -68,7 +68,7 @@ export default function LoginPage() {
     return (
         <div className={styles.container}>
             <div className={styles.card}>
-                <h1 className={styles.title}>Login</h1>
+                <h1 className={styles.title}>🍄 Entra nel Fantabosco</h1>
                 <form onSubmit={handleLogin} className={styles.form}>
                     <TrimmedInput
                         type="email"

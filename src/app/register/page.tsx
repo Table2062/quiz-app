@@ -36,7 +36,7 @@ export default function RegisterPage() {
     return (
         <div className={styles.container}>
             <div className={styles.card}>
-                <h1 className={styles.title}>Registrazione</h1>
+                <h1 className={styles.title}>🌿 Unisciti al Fantabosco</h1>
                 <form onSubmit={handleRegister} className={styles.form}>
                     <TrimmedInput
                         type="email"
