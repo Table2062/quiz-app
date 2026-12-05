@@ -36,7 +36,7 @@
         "Il lupo invita Cappuccetto a raccogliere fiori, poi corre dalla nonna.",
         "Il lupo inghiotte la nonna e si mette nel suo letto."
       ],
-      "timeLimit": 60
+      "timeLimit": 45
     },
     {
       "id": "melevisione-q3",
@@ -68,7 +68,7 @@
           ]
         }
       ],
-      "timeLimit": 60
+      "timeLimit": 30
     },
     {
       "id": "melevisione-q8",
@@ -81,7 +81,7 @@
         "La Melevisione",
         "Art Attack"
       ],
-      "timeLimit": 24
+      "timeLimit": 22
     },
     {
       "id": "melevisione-q5",
@@ -117,7 +117,7 @@
         "Il lupo abbatte la casa di paglia e divora il porcellino.",
         "Un porcellino costruisce una casa di paglia."
       ],
-      "timeLimit": 60
+      "timeLimit": 45
     },
     {
       "id": "melevisione-q14",
@@ -149,7 +149,7 @@
           ]
         }
       ],
-      "timeLimit": 60
+      "timeLimit": 30
     },
     {
       "id": "melevisione-q12",
@@ -162,7 +162,7 @@
         "Il mondo è mio",
         "Con la Terra si può!"
       ],
-      "timeLimit": 45
+      "timeLimit": 39
     },
     {
       "id": "melevisione-q6",
@@ -198,7 +198,7 @@
         "I bambini tornano a casa portando con sé un tesoro.",
         "La strega cattura i bambini e rinchiude Hansel."
       ],
-      "timeLimit": 60
+      "timeLimit": 45
     },
     {
       "id": "melevisione-q19",
@@ -230,7 +230,7 @@
           ]
         }
       ],
-      "timeLimit": 60
+      "timeLimit": 30
     },
     {
       "id": "melevisione-q23",
@@ -243,7 +243,7 @@
         "Milo Cotogno",
         "Re Quercia"
       ],
-      "timeLimit": 40
+      "timeLimit": 39
     },
     {
       "id": "melevisione-q7",
@@ -278,7 +278,7 @@
         "Strega Rosarospa",
         "Strega Salamandra"
       ],
-      "timeLimit": 50
+      "timeLimit": 45
     },
     {
       "id": "melevisione-q9",
@@ -322,7 +322,7 @@
           ]
         }
       ],
-      "timeLimit": 60
+      "timeLimit": 30
     },
     {
       "id": "melevisione-q11",
@@ -370,7 +370,7 @@
         "Nuovile",
         "Mascheraio"
       ],
-      "timeLimit": 60
+      "timeLimit": 45
     },
     {
       "id": "melevisione-q24",
@@ -383,7 +383,7 @@
         "Durante una festa per il compleanno di Re Quercia.",
         "Dopo una sfida con Lupo Lucio."
       ],
-      "timeLimit": 40
+      "timeLimit": 39
     }
   ]
 }
